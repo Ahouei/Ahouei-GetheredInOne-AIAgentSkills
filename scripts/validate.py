@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Sanity-check every skill: SKILL.md exists, has frontmatter with a description, no broken symlinks.
+"""Sanity-check every skill: SKILL.md exists, has frontmatter with a description, no broken symlinks,
+and 1 to 3 use-case tags from the vocabulary in tags.json.
 
 Exit code is non-zero if any check fails. `shared/` is a support folder, not a skill, and is exempt.
 """
@@ -7,16 +8,19 @@ import re
 import sys
 from pathlib import Path
 
+import skilltags
+
 SKILLS = Path(__file__).resolve().parent.parent / "skills"
 SUPPORT = {"shared"}
 
 
 def main():
-    problems, count = [], 0
+    problems, count, folders = [], 0, []
     for d in sorted(SKILLS.iterdir()):
         if not d.is_dir() or d.name in SUPPORT:
             continue
         count += 1
+        folders.append(d.name)
         f = d / "SKILL.md"
         if not f.is_file():
             problems.append(f"{d.name}: missing SKILL.md")
@@ -30,6 +34,7 @@ def main():
         for p in d.rglob("*"):
             if p.is_symlink() and not p.exists():
                 problems.append(f"{d.name}: broken symlink {p.relative_to(d)}")
+    problems += skilltags.problems(folders, skilltags.load())
     for p in problems:
         print("FAIL", p)
     print(f"checked {count} skills, {len(problems)} problem(s)")

@@ -4,6 +4,8 @@
 
 Everything is a plain folder with a `SKILL.md` file in it, so it works with any agent that supports the Claude Skills format. Claude Code is the primary target.
 
+> **Find a skill by what you want to do:** [docs/BY-USE-CASE.md](docs/BY-USE-CASE.md) groups every skill under 17 use-case tags, such as `ui-design`, `qa-testing`, `telegram-bot` or `rtl-i18n`.
+
 > **Status:** collected and organised, not independently audited or run end to end. Read [Security and trust](#security-and-trust) before installing the lot.
 
 ---
@@ -15,6 +17,7 @@ Everything is a plain folder with a `SKILL.md` file in it, so it works with any 
 - [How skills work](#how-skills-work)
 - [The 80 curated skills](#the-80-curated-skills)
 - [The 832 app-integration skills](#the-832-app-integration-skills)
+- [Browse by use case](#browse-by-use-case)
 - [Repository layout](#repository-layout)
 - [Maintaining the collection](#maintaining-the-collection)
 - [Security and trust](#security-and-trust)
@@ -286,6 +289,16 @@ Browse the complete list with descriptions in [`docs/CATALOG.md`](docs/CATALOG.m
 
 ---
 
+## Browse by use case
+
+Every skill has 1 to 3 use-case tags from one fixed list, kept in [`tags.json`](tags.json). [`docs/BY-USE-CASE.md`](docs/BY-USE-CASE.md) lists the skills under each tag, and [`docs/CATALOG.md`](docs/CATALOG.md) shows each skill's tags.
+
+The tags: `web-app`, `backend`, `ui-design`, `motion`, `mobile`, `rtl-i18n`, `accessibility`, `qa-testing`, `deploy-ops`, `security`, `ai-llm`, `telegram-bot`, `agent-tools`, `documents`, `writing`, `business`, `app-integration`.
+
+The 832 `*-automation` skills get `app-integration` automatically; every other skill is tagged by hand. The tags live in one file rather than in each skill's header, so a skill can be updated from its source without losing them.
+
+---
+
 ## Repository layout
 
 ```
@@ -298,12 +311,15 @@ Browse the complete list with descriptions in [`docs/CATALOG.md`](docs/CATALOG.m
 │   │   └── ...                Optional scripts, templates, references
 │   └── shared/                Support files, not a skill
 ├── docs/
-│   └── CATALOG.md             Generated table of every skill
+│   ├── CATALOG.md             Generated table of every skill, with its tags
+│   └── BY-USE-CASE.md         Generated list of skills under each use-case tag
+├── tags.json                  Use-case tags: the allowed list and each skill's tags
 ├── commands/                  Slash commands for the mobile skills
 └── scripts/
     ├── install.sh             Copy skills into a skills directory
-    ├── validate.py            Structure checks for every skill
-    └── generate_catalog.py    Rebuilds docs/CATALOG.md
+    ├── validate.py            Structure and tag checks for every skill
+    ├── generate_catalog.py    Rebuilds docs/CATALOG.md and docs/BY-USE-CASE.md
+    └── skilltags.py           Reads tags.json (used by the two scripts above)
 ```
 
 ---
@@ -311,11 +327,11 @@ Browse the complete list with descriptions in [`docs/CATALOG.md`](docs/CATALOG.m
 ## Maintaining the collection
 
 ```bash
-python3 scripts/validate.py          # every skill has SKILL.md, a description, no broken symlinks
-python3 scripts/generate_catalog.py  # refresh docs/CATALOG.md after adding or removing skills
+python3 scripts/validate.py          # every skill has SKILL.md, a description, no broken symlinks, and valid tags
+python3 scripts/generate_catalog.py  # refresh docs/CATALOG.md and docs/BY-USE-CASE.md
 ```
 
-To add a skill, create `skills/<name>/SKILL.md` (the `skill-creator` skill in this repo walks you through writing a good one), run both commands, update the counts in this README, and add the source to [`NOTICE.md`](NOTICE.md).
+To add a skill, create `skills/<name>/SKILL.md` (the `skill-creator` skill in this repo walks you through writing a good one), give it 1 to 3 tags in [`tags.json`](tags.json) (only tags from its `vocabulary`; add a new tag there only when no existing one fits), run both commands, update the counts in this README, and add the source to [`NOTICE.md`](NOTICE.md).
 
 ---
 
