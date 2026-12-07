@@ -3,7 +3,7 @@
 #
 #   scripts/install.sh                       # everything -> ~/.claude/skills
 #   scripts/install.sh --project .           # everything -> ./.claude/skills
-#   scripts/install.sh --core                # only the 45 curated (non-Composio) skills
+#   scripts/install.sh --core                # only the 67 curated (non-Composio) skills
 #   scripts/install.sh frontend-design pdf   # only the named skills
 #   scripts/install.sh --dry-run             # show what would be copied
 #
