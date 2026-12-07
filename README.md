@@ -1,6 +1,6 @@
 # Ahouei-GetheredInOne-AIAgentSkills
 
-**One repository, 899 ready-to-install agent skills.** A curated set of 67 hand-picked skills (documents, design, mobile and iOS design, accessibility, React, Telegram bots, Cloudflare, testing, writing, productivity) plus 832 app-integration skills that let an agent work inside tools like Spotify, Slack, Stripe, Notion, HubSpot and hundreds more.
+**One repository, 912 ready-to-install agent skills.** A curated set of 80 hand-picked skills (documents, design, mobile and iOS design, accessibility, React, Telegram bots, Cloudflare, production web app patterns, testing, writing, productivity) plus 832 app-integration skills that let an agent work inside tools like Spotify, Slack, Stripe, Notion, HubSpot and hundreds more.
 
 Everything is a plain folder with a `SKILL.md` file in it, so it works with any agent that supports the Claude Skills format. Claude Code is the primary target.
 
@@ -13,7 +13,7 @@ Everything is a plain folder with a `SKILL.md` file in it, so it works with any 
 - [At a glance](#at-a-glance)
 - [Quick start](#quick-start)
 - [How skills work](#how-skills-work)
-- [The 67 curated skills](#the-67-curated-skills)
+- [The 80 curated skills](#the-80-curated-skills)
 - [The 832 app-integration skills](#the-832-app-integration-skills)
 - [Repository layout](#repository-layout)
 - [Maintaining the collection](#maintaining-the-collection)
@@ -27,11 +27,11 @@ Everything is a plain folder with a `SKILL.md` file in it, so it works with any 
 
 | | Count | Needs an account? |
 |---|---:|---|
-| Curated skills: documents, design, mobile and iOS design, accessibility, React, Telegram bots, Cloudflare, dev tooling, writing, productivity | 67 | Mostly no |
+| Curated skills: documents, design, mobile and iOS design, accessibility, React, Telegram bots, Cloudflare, web app patterns, dev tooling, writing, productivity | 80 | Mostly no |
 | App-integration skills (`*-automation`) | 832 | Yes: a Composio account and the Rube MCP server |
 | Support folder (`shared/`, read by the accessibility skills) | 1 | n/a |
 | Slash commands that drive the mobile skills (`commands/`) | 5 | No |
-| **Total skill folders** | **899** (+1 support folder) | |
+| **Total skill folders** | **912** (+1 support folder) | |
 
 Size on disk is about 21 MB, mostly fonts, templates and data files bundled with a few skills (`canvas-design`, `ui-ux-pro-max`, `theme-factory`, the document skills).
 
@@ -47,10 +47,10 @@ cd Ahouei-GetheredInOne-AIAgentSkills
 scripts/install.sh                 # all skills -> ~/.claude/skills (every project)
 ```
 
-Installing all 899 means the agent sees 899 skill descriptions at startup. If you do not use Composio, install the curated set instead:
+Installing all 912 means the agent sees 912 skill descriptions at startup. If you do not use Composio, install the curated set instead:
 
 ```bash
-scripts/install.sh --core          # the 67 curated skills (+ shared/) only
+scripts/install.sh --core          # the 80 curated skills (+ shared/) only
 ```
 
 ### Other ways to install
@@ -100,7 +100,7 @@ The agent reads only the `name` and `description` of every installed skill up fr
 
 ---
 
-## The 67 curated skills
+## The 80 curated skills
 
 ### Documents and files (Anthropic)
 
@@ -217,6 +217,26 @@ Scanning and inspecting need a Chrome the agent can drive and a live URL to test
 | [`cloudflare-worker-ship-loop`](skills/cloudflare-worker-ship-loop) | The loop from change to live: checks, commit, PR, merge, migrations, reading production D1 honestly, and confirming the new code is really served. |
 | [`multi-model-ai-gateway`](skills/multi-model-ai-gateway) | A Worker endpoint that calls LLMs for an app: provider and model routing, caching, cost caps, rate limits and output validation. |
 
+### Production web app patterns
+
+Written from what was learned building TriPlan, a Persian-first trip-expenses PWA on Cloudflare Workers and D1 with a Telegram bot. Each skill is grounded in that app's real code; the ones with scripts were run before publishing.
+
+| Skill | What it does |
+|---|---|
+| [`persian-rtl-app-polish`](skills/persian-rtl-app-polish) | Persian/English right-to-left apps that feel native on a phone: paired string tables, logical CSS, Persian digits in and out, mixed-direction text, calendar as its own setting, colloquial copy. Ships a lint script. |
+| [`exact-money-splitting`](skills/exact-money-splitting) | Shared-expense money that never drifts: integer minor units, largest-remainder `allocate()`, split modes, multi-currency, a group fund, balances and a settle-up plan. Ships a tested reference implementation. |
+| [`versioned-state-sync`](skills/versioned-state-sync) | One version number per record, cheap polling that answers 204 when nothing changed, writes that return fresh state, and repeat-safe creates. |
+| [`api-contract-test-harness`](skills/api-contract-test-harness) | End-to-end API tests on a fresh local database: every change must bump the version, every refusal must return its exact code and change nothing, plus a role matrix. Ships a harness template. |
+| [`safe-uploads-on-workers`](skills/safe-uploads-on-workers) | User images in a Worker: crop and shrink in the browser, check the real type from the first bytes, cap the size, serve privately with `nosniff`, delete replaced files. |
+| [`soft-delete-and-purge`](skills/soft-delete-and-purge) | Two-step deletion: a 7-day bin with restore, an hourly purge in small batches, `deleted_at` filters everywhere, and what happens to a deleted account's data. |
+| [`role-scoped-access-and-audit`](skills/role-scoped-access-and-audit) | Owner, admin, user and guest roles behind one `access()` function, admins limited to records they belong to, and an audit row for every admin action. |
+| [`telegram-bot-on-workers-testing`](skills/telegram-bot-on-workers-testing) | A webhook bot on a Worker tested without Telegram: a mock outbox, a Bot API contract checker, compact callback data, and safe account linking. Ships the checker. |
+| [`llm-output-contracts`](skills/llm-output-contracts) | AI features that cannot misbehave in the UI: the model never writes links, replies are validated and clamped, quota is reserved before the call, and tests run on an offline mock. Ships a validator. |
+| [`demo-scenario-through-own-api`](skills/demo-scenario-through-own-api) | A demo dataset built step by step through the app's own API, retry-safe, and kept in step with every new feature and its test. |
+| [`browser-look-matrix-qa`](skills/browser-look-matrix-qa) | A Playwright pass over every screen in every look (390 px, each language, light and dark, each style) that reports sideways scroll, errors, broken images and contrast. Ships the crawler. |
+| [`qa-report-to-deploy`](skills/qa-report-to-deploy) | A QA pass turned into a page where the owner ticks the fixes to ship, then each chosen fix built, checked, deployed and reported with the check that proves it. |
+| [`open-licence-icon-sourcing`](skills/open-licence-icon-sourcing) | Choosing free emoji and icon sets by licence, extracting SVGs, crediting them, serving them safely, with a letter fallback. Ships an extractor. |
+
 ### Mobile and iOS design
 
 | Skill | What it does |
@@ -272,7 +292,7 @@ Browse the complete list with descriptions in [`docs/CATALOG.md`](docs/CATALOG.m
 .
 ├── README.md
 ├── NOTICE.md                  Sources, licenses and attribution
-├── skills/                    900 folders: 899 skills + shared/
+├── skills/                    913 folders: 912 skills + shared/
 │   ├── <skill-name>/
 │   │   ├── SKILL.md           Required: name, description, instructions
 │   │   └── ...                Optional scripts, templates, references
@@ -303,8 +323,8 @@ To add a skill, create `skills/<name>/SKILL.md` (the `skill-creator` skill in th
 
 A skill is instructions plus, sometimes, scripts the agent will run. Treat installing one like installing a dependency.
 
-- **Review before you install**, especially skills that ship scripts: `mobile-release-check`, `artifacts-builder`, `docx`, `pdf`, `pptx`, `xlsx`, `mcp-builder`, `skill-creator`, `slack-gif-creator`, `ui-ux-pro-max`, `video-downloader`, `webapp-testing`, `tg-widgets`, `tg-rich-messages`, `tg-bot-ops`, `remotion`.
-- **Prefer a small install.** `--core` or named skills expose far less than all 899.
+- **Review before you install**, especially skills that ship scripts: `mobile-release-check`, `artifacts-builder`, `docx`, `pdf`, `pptx`, `xlsx`, `mcp-builder`, `skill-creator`, `slack-gif-creator`, `ui-ux-pro-max`, `video-downloader`, `webapp-testing`, `tg-widgets`, `tg-rich-messages`, `tg-bot-ops`, `remotion`, and the production web app pattern skills that ship scripts (`persian-rtl-app-polish`, `exact-money-splitting`, `api-contract-test-harness`, `telegram-bot-on-workers-testing`, `llm-output-contracts`, `browser-look-matrix-qa`, `qa-report-to-deploy`, `open-licence-icon-sourcing`).
+- **Prefer a small install.** `--core` or named skills expose far less than all 912.
 - **Integration skills touch real accounts** through a third-party gateway. Only connect services you intend to automate, and use the narrowest permissions the service offers.
 - **Content comes from third parties** (see below) and is bundled as found. It was not security-reviewed here.
 - Pin to a commit if you rely on this repository, since skills can change on `main`.
@@ -330,7 +350,7 @@ This repository is a **collection**. It does not relicense anything: each skill 
 | `animate` | OneWave AI (`onewave-ai/claude-skills`) | MIT (license file in the folder) |
 | `web-animation-design` | Vercel (`vercel-labs/open-agents`) | MIT (license file in the folder) |
 | `remotion` | Remotion (`remotion-dev/skills`) | MIT, as declared in the skill's own frontmatter |
-| `premium-web-design`, `emil-design-eng`, `apple-design`, `app-ui-ux-patterns`, `admin-panel-design`, `qa-verification-discipline`, `cloudflare-api`, `cloudflare-worker-ship-loop`, `multi-model-ai-gateway` | Ahouei's own skills | Published by the owner. No license file; ask before reusing outside this collection. |
+| `premium-web-design`, `emil-design-eng`, `apple-design`, `app-ui-ux-patterns`, `admin-panel-design`, `qa-verification-discipline`, `cloudflare-api`, `cloudflare-worker-ship-loop`, `multi-model-ai-gateway`, `persian-rtl-app-polish`, `exact-money-splitting`, `versioned-state-sync`, `api-contract-test-harness`, `safe-uploads-on-workers`, `soft-delete-and-purge`, `role-scoped-access-and-audit`, `telegram-bot-on-workers-testing`, `llm-output-contracts`, `demo-scenario-through-own-api`, `browser-look-matrix-qa`, `qa-report-to-deploy`, `open-licence-icon-sourcing` | Ahouei's own skills | Published by the owner. No license file; ask before reusing outside this collection. |
 | Other curated skills and all `*-automation` skills | Composio's *Awesome Claude Skills* collection | Apache-2.0 for the collection. Individual skills may differ, so check each folder. |
 
 MIT and Apache-2.0 both require keeping the copyright and license notices. The upstream `LICENSE` text for the MIT sources is not copied into every folder, so keep the attribution above and in `NOTICE.md` if you redistribute.
@@ -342,4 +362,5 @@ MIT and Apache-2.0 both require keeping the copyright and license notices. The u
 - **Base collection:** the contents of the `skills/` directory of [Ahouei/Telegram-Music-App](https://github.com/Ahouei/Telegram-Music-App) (commit "Skills Added"), which is a copy of Composio's Awesome Claude Skills. Container folders were flattened: the four document skills moved out of `document-skills/` and the 832 integration skills out of `composio-skills/`. The blank `template-skill` was left out.
 - **UI/UX additions:** the skills named in Snyk's article [Top Claude skills for UI/UX engineers](https://snyk.io/articles/top-claude-skills-ui-ux-engineers/), each fetched from the repository the article links to.
 - **Skills used in the TriPlan project (December 2026):** the skills used while building TriPlan that were not here yet, copied from the owner's Claude skill set. Third-party ones were matched to their upstream repository and keep its license file.
+- **Production web app patterns (December 2026):** 13 skills written with `skill-creator` from what was learned building TriPlan, grounded in its code. Project names, people, keys and hosts were left out.
 - **Left out on purpose:** the AccessLint reviewer agent and MCP server (they are not skills), the other skills in the Bencium repository, and the community lists the article links to.

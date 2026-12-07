@@ -1,0 +1,20 @@
+[
+  { "id": 1, "method": "setWebhook", "body": { "url": "https://app.example.com/api/tg/webhook", "secret_token": "example-secret-not-real-0123456789abcdef", "allowed_updates": ["message", "callback_query", "my_chat_member"] } },
+  { "id": 2, "method": "sendMessage", "body": { "chat_id": -1001234567890, "text": "<b>Dinner</b> &amp; drinks: 85 <i>(paid by A)</i>", "parse_mode": "HTML", "link_preview_options": { "is_disabled": true }, "reply_markup": { "inline_keyboard": [[{ "text": "Save", "callback_data": "s:d8f2k1", "style": "success" }, { "text": "Cancel", "callback_data": "c:d8f2k1" }], [{ "text": "Copy card number", "copy_text": { "text": "0000-1111-2222-3333" } }]] } } },
+  { "id": 3, "method": "answerCallbackQuery", "body": { "callback_query_id": "4382bfdwdsb323b2d9", "text": "Saved" } },
+  { "id": 4, "method": "setMyCommands", "body": { "commands": [{ "command": "start", "description": "Open the menu" }, { "command": "balance", "description": "My balance" }], "language_code": "en" } },
+  { "id": 5, "method": "editMessageText", "body": { "chat_id": 55501234, "message_id": 77, "text": "Today: *museum* at 10:00\\.", "parse_mode": "MarkdownV2" } },
+
+  { "id": 6, "method": "sendMessage", "body": { "chat_id": 55501234, "text": "Total < 100 & rising", "parse_mode": "HTML" } },
+  { "id": 7, "method": "sendMessage", "body": { "chat_id": 55501234, "text": "<b>open tag", "parse_mode": "HTML", "disable_web_page_preview": true } },
+  { "id": 8, "method": "sendMessage", "body": { "chat_id": 55501234, "text": "Pick a trip", "reply_markup": { "inline_keyboard": [[{ "text": "Trip", "callback_data": "trip:open:2026-12-07:a-very-long-identifier-that-should-have-been-a-short-id-instead" }]] } } },
+  { "id": 9, "method": "sendMessage", "body": { "chat_id": 55501234, "text": "x", "reply_markup": { "inline_keyboard": [[{ "text": "Both", "callback_data": "a", "url": "https://example.com" }, { "text": "", "callback_data": "b", "style": "green" }]] } } },
+  { "id": 10, "method": "sendMessage", "body": { "text": "to nobody" } },
+  { "id": 11, "method": "sendMessage", "body": { "chat_id": 55501234, "text": "Price: 12.50 - today only!", "parse_mode": "MarkdownV2" } },
+  { "id": 12, "method": "answerCallbackQuery", "body": { "callback_query_id": "1", "text": "This alert text is far too long for a callback answer, which Telegram caps at two hundred characters, so the user would see nothing at all and the tap would look broken; keep alerts short and move detail into the message itself, where it belongs anyway." } },
+  { "id": 13, "method": "setMyCommands", "body": { "commands": [{ "command": "Start", "description": "" }] } },
+  { "id": 14, "method": "setWebhook", "body": { "url": "http://app.example.com/hook", "secret_token": "has spaces!" } },
+  { "id": 15, "method": "sendPoll", "body": { "chat_id": 1, "question": "?" } },
+  { "id": 17, "method": "sendMessage", "body": { "chat_id": 55501234, "text": "Wide row", "reply_markup": { "inline_keyboard": [[{ "text": "1", "callback_data": "1" }, { "text": "2", "callback_data": "2" }, { "text": "3", "callback_data": "3" }, { "text": "4", "callback_data": "4" }, { "text": "5", "callback_data": "5" }, { "text": "6", "callback_data": "6" }, { "text": "7", "callback_data": "7" }, { "text": "8", "callback_data": "8" }, { "text": "9", "callback_data": "9" }]] } } },
+  { "id": 18, "method": "editMessageReplyMarkup", "body": { "message_id": 5, "reply_markup": { "inline_keyboard": [] } } }
+]
