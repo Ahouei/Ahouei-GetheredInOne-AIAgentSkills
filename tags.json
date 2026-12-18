@@ -58,6 +58,7 @@
     "internal-comms": ["writing"],
     "invoice-organizer": ["business", "documents"],
     "ios-flows": ["mobile", "ui-design"],
+    "ios-pwa-optimization": ["mobile", "web-app", "qa-testing"],
     "ios-review": ["mobile", "ui-design"],
     "ios-screens": ["mobile", "ui-design"],
     "langsmith-fetch": ["ai-llm", "agent-tools"],
