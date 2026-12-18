@@ -1,6 +1,6 @@
 # Ahouei-GetheredInOne-AIAgentSkills
 
-**One repository, 912 ready-to-install agent skills.** A curated set of 80 hand-picked skills (documents, design, mobile and iOS design, accessibility, React, Telegram bots, Cloudflare, production web app patterns, testing, writing, productivity) plus 832 app-integration skills that let an agent work inside tools like Spotify, Slack, Stripe, Notion, HubSpot and hundreds more.
+**One repository, 913 ready-to-install agent skills.** A curated set of 81 hand-picked skills (documents, design, mobile and iOS design, accessibility, React, Telegram bots, Cloudflare, production web app patterns, testing, writing, productivity) plus 832 app-integration skills that let an agent work inside tools like Spotify, Slack, Stripe, Notion, HubSpot and hundreds more.
 
 Everything is a plain folder with a `SKILL.md` file in it, so it works with any agent that supports the Claude Skills format. Claude Code is the primary target.
 
@@ -15,7 +15,7 @@ Everything is a plain folder with a `SKILL.md` file in it, so it works with any 
 - [At a glance](#at-a-glance)
 - [Quick start](#quick-start)
 - [How skills work](#how-skills-work)
-- [The 80 curated skills](#the-80-curated-skills)
+- [The 81 curated skills](#the-81-curated-skills)
 - [The 832 app-integration skills](#the-832-app-integration-skills)
 - [Browse by use case](#browse-by-use-case)
 - [Repository layout](#repository-layout)
@@ -30,11 +30,11 @@ Everything is a plain folder with a `SKILL.md` file in it, so it works with any 
 
 | | Count | Needs an account? |
 |---|---:|---|
-| Curated skills: documents, design, mobile and iOS design, accessibility, React, Telegram bots, Cloudflare, web app patterns, dev tooling, writing, productivity | 80 | Mostly no |
+| Curated skills: documents, design, mobile and iOS design, accessibility, React, Telegram bots, Cloudflare, web app patterns, dev tooling, writing, productivity | 81 | Mostly no |
 | App-integration skills (`*-automation`) | 832 | Yes: a Composio account and the Rube MCP server |
 | Support folder (`shared/`, read by the accessibility skills) | 1 | n/a |
 | Slash commands that drive the mobile skills (`commands/`) | 5 | No |
-| **Total skill folders** | **912** (+1 support folder) | |
+| **Total skill folders** | **913** (+1 support folder) | |
 
 Size on disk is about 21 MB, mostly fonts, templates and data files bundled with a few skills (`canvas-design`, `ui-ux-pro-max`, `theme-factory`, the document skills).
 
@@ -50,10 +50,10 @@ cd Ahouei-GetheredInOne-AIAgentSkills
 scripts/install.sh                 # all skills -> ~/.claude/skills (every project)
 ```
 
-Installing all 912 means the agent sees 912 skill descriptions at startup. If you do not use Composio, install the curated set instead:
+Installing all 913 means the agent sees 913 skill descriptions at startup. If you do not use Composio, install the curated set instead:
 
 ```bash
-scripts/install.sh --core          # the 80 curated skills (+ shared/) only
+scripts/install.sh --core          # the 81 curated skills (+ shared/) only
 ```
 
 ### Other ways to install
@@ -103,7 +103,7 @@ The agent reads only the `name` and `description` of every installed skill up fr
 
 ---
 
-## The 80 curated skills
+## The 81 curated skills
 
 ### Documents and files (Anthropic)
 
@@ -246,6 +246,7 @@ Written from what was learned building TriPlan, a Persian-first trip-expenses PW
 |---|---|
 | [`ios-screens`](skills/ios-screens) | Builds iPhone screens that feel native in SwiftUI, UIKit, React Native, Expo or Flutter: tab bars, navigation, sheets, safe areas, Dynamic Type, dark mode, 44 pt targets. |
 | [`ios-review`](skills/ios-review) | Reviews an existing iPhone screen or flow and lists what to fix, most important first. |
+| [`ios-pwa-optimization`](skills/ios-pwa-optimization) | Makes a web app or PWA feel native on iPhone and Android: the keyboard never covers a field, no zoom or page drag, pull to refresh, sheets closed by back or a swipe down, the iOS time-wheel bug, install offers, launch images and a service worker that never mixes versions. Works for an app whose page scrolls and for a fixed shell. Ships a drop-in runtime, an iPhone keyboard stand-in, a Playwright check and a ready agent prompt. |
 | [`ios-flows`](skills/ios-flows) | Plans multi-step iOS flows (onboarding, sign-in, paywall, permissions, cancellation, account deletion) from how real apps handle them. |
 | [`mobile-design-system`](skills/mobile-design-system) | Bootstraps a design system for a brand-new mobile app: tokens, a full component catalogue as a living HTML style guide, and a two-screen concept. Follows Material 3, Apple HIG, or both. |
 | [`mobile-release-check`](skills/mobile-release-check) | Checks a React Native, Flutter, Android or iOS project for store-rejection and security problems before release. Ships a Python checker. |
@@ -305,7 +306,7 @@ The 832 `*-automation` skills get `app-integration` automatically; every other s
 .
 ├── README.md
 ├── NOTICE.md                  Sources, licenses and attribution
-├── skills/                    913 folders: 912 skills + shared/
+├── skills/                    914 folders: 913 skills + shared/
 │   ├── <skill-name>/
 │   │   ├── SKILL.md           Required: name, description, instructions
 │   │   └── ...                Optional scripts, templates, references
@@ -339,8 +340,8 @@ To add a skill, create `skills/<name>/SKILL.md` (the `skill-creator` skill in th
 
 A skill is instructions plus, sometimes, scripts the agent will run. Treat installing one like installing a dependency.
 
-- **Review before you install**, especially skills that ship scripts: `mobile-release-check`, `artifacts-builder`, `docx`, `pdf`, `pptx`, `xlsx`, `mcp-builder`, `skill-creator`, `slack-gif-creator`, `ui-ux-pro-max`, `video-downloader`, `webapp-testing`, `tg-widgets`, `tg-rich-messages`, `tg-bot-ops`, `remotion`, and the production web app pattern skills that ship scripts (`persian-rtl-app-polish`, `exact-money-splitting`, `api-contract-test-harness`, `telegram-bot-on-workers-testing`, `llm-output-contracts`, `browser-look-matrix-qa`, `qa-report-to-deploy`, `open-licence-icon-sourcing`).
-- **Prefer a small install.** `--core` or named skills expose far less than all 912.
+- **Review before you install**, especially skills that ship scripts: `mobile-release-check`, `artifacts-builder`, `docx`, `pdf`, `pptx`, `xlsx`, `mcp-builder`, `skill-creator`, `slack-gif-creator`, `ui-ux-pro-max`, `video-downloader`, `webapp-testing`, `tg-widgets`, `tg-rich-messages`, `tg-bot-ops`, `remotion`, and the production web app pattern skills that ship scripts (`persian-rtl-app-polish`, `exact-money-splitting`, `api-contract-test-harness`, `telegram-bot-on-workers-testing`, `llm-output-contracts`, `browser-look-matrix-qa`, `qa-report-to-deploy`, `open-licence-icon-sourcing`), and `ios-pwa-optimization` (a browser runtime, Playwright checks and a launch-image generator).
+- **Prefer a small install.** `--core` or named skills expose far less than all 913.
 - **Integration skills touch real accounts** through a third-party gateway. Only connect services you intend to automate, and use the narrowest permissions the service offers.
 - **Content comes from third parties** (see below) and is bundled as found. It was not security-reviewed here.
 - Pin to a commit if you rely on this repository, since skills can change on `main`.
