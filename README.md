@@ -114,7 +114,7 @@ The agent reads only the `name` and `description` of every installed skill up fr
 | [`pptx`](skills/pptx) | Build and edit PowerPoint decks, layouts, notes and templates. |
 | [`xlsx`](skills/xlsx) | Create and edit spreadsheets with formulas, formatting and analysis. |
 
-> These four are **proprietary** (all rights reserved by Anthropic). See [Licensing](#licensing-and-attribution).
+> These four are the official **Apache 2.0** document skills from [Anthropic](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills), with their original per-skill licenses and upstream notices preserved. See [Licensing](#licensing-and-attribution).
 
 ### Design, UI and UX
 
@@ -354,7 +354,7 @@ This repository is a **collection**. It does not relicense anything: each skill 
 | Group | Source | License |
 |---|---|---|
 | `artifacts-builder`, `brand-guidelines`, `canvas-design`, `frontend-design`, `internal-comms`, `mcp-builder`, `skill-creator`, `slack-gif-creator`, `theme-factory`, `webapp-testing` | Anthropic example skills | Apache-2.0 (license file in each folder) |
-| `docx`, `pdf`, `pptx`, `xlsx` | Anthropic document skills | **Proprietary, all rights reserved.** Governed by the `LICENSE.txt` in each folder. Check that it allows your use, and consider removing these four from any public fork. |
+| `docx`, `pdf`, `pptx`, `xlsx` | [Anthropic official document skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills) | Apache License 2.0 (`LICENSE.txt` in each folder). See [upstream third-party notices](docs/ANTHROPIC-THIRD-PARTY-NOTICES.md). |
 | `web-design-guidelines`, `react-best-practices`, `composition-patterns`, `react-native-skills` | Vercel (`vercel-labs/agent-skills`) | MIT |
 | `ui-ux-pro-max` | `nextlevelbuilder/ui-ux-pro-max-skill` | MIT |
 | `bencium-controlled-ux-designer`, `bencium-innovative-ux-designer` | `bencium/bencium-claude-code-design-skill` | MIT |
@@ -375,7 +375,7 @@ MIT and Apache-2.0 both require keeping the copyright and license notices. The u
 
 ## Provenance
 
-- **Base collection:** the contents of the `skills/` directory of [Ahouei/Telegram-Music-App](https://github.com/Ahouei/Telegram-Music-App) (commit "Skills Added"), which is a copy of Composio's Awesome Claude Skills. Container folders were flattened: the four document skills moved out of `document-skills/` and the 832 integration skills out of `composio-skills/`. The blank `template-skill` was left out.
+- **Base collection:** the contents of the `skills/` directory of [Ahouei/Telegram-Music-App](https://github.com/Ahouei/Telegram-Music-App) (commit "Skills Added"), which is a copy of Composio's Awesome Claude Skills. Container folders were flattened: the four document skills moved out of `document-skills/` and the 832 integration skills out of `composio-skills/`. The blank `template-skill` was left out. The four document skills were later replaced in full with the official Apache-2.0 versions at Anthropic revision [`c82f95bc9d46`](https://github.com/anthropics/skills/commit/c82f95bc9d46711013adb11f692bcd915f559ce0).
 - **UI/UX additions:** the skills named in Snyk's article [Top Claude skills for UI/UX engineers](https://snyk.io/articles/top-claude-skills-ui-ux-engineers/), each fetched from the repository the article links to.
 - **Skills used in the TriPlan project (December 2026):** the skills used while building TriPlan that were not here yet, copied from the owner's Claude skill set. Third-party ones were matched to their upstream repository and keep its license file.
 - **Production web app patterns (December 2026):** 13 skills written with `skill-creator` from what was learned building TriPlan, grounded in its code. Project names, people, keys and hosts were left out.

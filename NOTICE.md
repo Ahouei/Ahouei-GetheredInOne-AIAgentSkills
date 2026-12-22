@@ -8,7 +8,7 @@ This repository bundles third-party agent skills. It is a collection and does no
 |---|---|---|
 | `artifacts-builder`, `brand-guidelines`, `canvas-design`, `internal-comms`, `mcp-builder`, `skill-creator`, `slack-gif-creator`, `theme-factory`, `webapp-testing` | Anthropic example skills, via Composio's Awesome Claude Skills collection | Apache License 2.0 (`LICENSE.txt` in each folder) |
 | `frontend-design` | Anthropic example skills, https://github.com/anthropics/skills | Apache License 2.0 (`LICENSE.txt` in the folder) |
-| `docx`, `pdf`, `pptx`, `xlsx` | Anthropic document skills, via Composio's Awesome Claude Skills collection | Proprietary. "(c) 2025 Anthropic, PBC. All rights reserved." See `LICENSE.txt` in each folder for the permitted use. |
+| `docx`, `pdf`, `pptx`, `xlsx` | [Anthropic official document skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills), revision `c82f95bc9d46711013adb11f692bcd915f559ce0` | Apache License 2.0 (`LICENSE.txt` in each folder). The complete upstream [third-party notices](docs/ANTHROPIC-THIRD-PARTY-NOTICES.md) are preserved separately. |
 | `web-design-guidelines`, `react-best-practices`, `composition-patterns`, `react-native-skills` | Vercel, https://github.com/vercel-labs/agent-skills | MIT |
 | `ui-ux-pro-max` | Next Level Builder, https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | MIT (Copyright (c) 2024 Next Level Builder) |
 | `bencium-controlled-ux-designer`, `bencium-innovative-ux-designer` | bencium.io, https://github.com/bencium/bencium-claude-code-design-skill | MIT (Copyright (c) 2026 bencium.io) |
