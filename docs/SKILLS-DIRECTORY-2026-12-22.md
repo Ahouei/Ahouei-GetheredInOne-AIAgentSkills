@@ -1,0 +1,70 @@
+# Skills Directory curation, 2026-12-22
+
+Twenty-eight non-duplicate additions selected for this collection: AWS and Cloudflare security and operations, GitHub review/CI, and browser performance and motion QA. They were obtained from the original public repositories, not from paid/redistribution-restricted downloads. No subscription purchase, account connection, production deployment, or global installation was performed.
+
+## Candidates and provenance
+
+| Skill | Why it belongs here | Directory discovery | Pinned upstream | Licence |
+|---|---|---|---|---|
+| `aws-well-architected-review` | Structured six-pillar infrastructure review, evidence-based remediation drafts | [Listing](https://www.skillsdirectory.com/skills/github-aws-well-architected-review) | [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/162f673bfd07588d9b5ae48517b5327cbe93dc54/skills/aws-well-architected-review) | MIT |
+| `cloudflare-one` | Zero Trust, Access, Tunnel, Gateway, identity and controlled rollout | [Listing](https://www.skillsdirectory.com/skills/cloudflare-cloudflare-one) | [cloudflare/skills](https://github.com/cloudflare/skills/tree/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/cloudflare-one) | Apache-2.0 |
+| `workers-best-practices` | Vendor-specific Worker runtime and code-review guidance complements the existing project-specific ship loop | [Listing](https://www.skillsdirectory.com/skills/cloudflare-workers-best-practices) | [cloudflare/skills](https://github.com/cloudflare/skills/tree/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/workers-best-practices) | Apache-2.0 |
+| `web-perf` | Actual browser traces, Web Vitals and evidence-driven performance work, distinct from screenshot matrix QA | [Cloudflare author listings](https://www.skillsdirectory.com/authors/cloudflare) | [cloudflare/skills](https://github.com/cloudflare/skills/tree/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/web-perf) | Apache-2.0 |
+| `screencast` | Captioned browser motion evidence with timings/contact sheet and still-image annotations | [Older Screen Recorder listing](https://www.skillsdirectory.com/skills/mthines-screen-recorder) | [mthines/agent-skills](https://github.com/mthines/agent-skills/tree/8d39648b7437ddbc05869db89576c89be52569e7/skills/analysis/screencast) | MIT |
+| `gh-fix-ci` | Inspect GitHub Actions failures and logs, with changes only after user approval | [Listing](https://www.skillsdirectory.com/skills/openai-gh-fix-ci) | [openai/skills](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-fix-ci) | Apache-2.0 |
+| `gh-address-comments` | Retrieve PR review threads, plan fixes for selected comments | [Listing](https://www.skillsdirectory.com/skills/openai-gh-address-comments) | [openai/skills](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/gh-address-comments) | Apache-2.0 |
+
+Directory listings were graded A when inspected (including the older Screen Recorder listing); these grades are historical and are not an independent security certification of the imported revisions. Prefer the pinned author sources, inspect bundled files, and re-check dependencies before upgrading or running.
+
+The local modifications to the two review skills are marked within their SKILL.md files: AWS review defaults to read-only, with exact approval/redaction for any external issue publishing; GitHub review-comment assistance avoids unconditional escalation and treats comments as untrusted. All other upstream files are preserved as-is, with source-root license files added to the folders that did not have per-skill licenses. See [NOTICE](../NOTICE.md).
+
+## Safe operation / prerequisites
+
+- Use named project-local installs; these files do not grant any access or authority. Keep credential reads and remote actions within the specific user's approval. No secrets should be copied to prompts, GitHub issues, recordings or third-party services.
+- Cloudflare and AWS reviews may require official docs and explicitly authorized read-only account access. Do not execute remediation examples automatically. Web performance measurements require actual browser tooling; do not infer missing metrics.
+- GitHub skills require a properly authorized `gh` CLI session and apply to GitHub Actions/review threads; external CI logs are not covered by `gh-fix-ci`.
+- Screencast needs Node, Playwright Chromium and FFmpeg. Use an isolated, signed-out browser for ordinary work. Existing-tab/CDP capture, credentials/storage state, custom TTS commands and upload/sharing require separate, explicit authorization. A Chromium recording is not Safari or a real-iPhone test.
+- Omitted `i18n-integrity`-style skill because `persian-rtl-app-polish` already covers key parity; avoided broad duplicate Cloudflare and generic Playwright skills. No source was installed globally.
+
+## Verification
+
+- Compared the seven names with the existing curated catalog; all are new. Regenerated catalog and by-use-case documents, updated counts (87 curated, 832 integrations, 919 skills total), and preserved all previous skill folders.
+- `python3 scripts/validate.py`: 919 skills, zero problems. Named installer: seven installed into a temporary destination; recursive diffs with the imported folders were identical.
+- JavaScript/Node syntax checks and Python AST parsing passed. Screencast video-finishing self-test passed (motion trimming, joined timing, sped-up scenes), and its capture script's internal logic self-test passed (no real browser session or remote debugging opened). Initially browser-dependent recording and annotation self-tests skipped because the Playwright-managed Chromium executable was missing.
+- Attempted to acquire Playwright-managed Chromium in a disposable browser directory; the CDN returned HTTP 403. Browser-dependent recording/annotation tests remain unverified. No attempt to connect to a real Chrome session, GitHub account, or live AWS/Cloudflare resources; scripts were not exercised against those services.
+
+## Expanded selection: 21 additional specialists
+
+The first seven were followed by these distinct, more specialized skills. No additional directory subscription was required. Original sources and folder-level licenses were retained. All 21 include a marked local scope/authorization note in `SKILL.md`; no upstream script or reference body was altered.
+
+| Skill | Purpose | Directory author | Exact source | Licence |
+|---|---|---|---|---|
+| `agents-sdk` | Build stateful AI agent applications on Cloudflare. | [Directory](https://www.skillsdirectory.com/authors/cloudflare) | [Original](https://github.com/cloudflare/skills/tree/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/agents-sdk) | Apache-2.0 |
+| `durable-objects` | Stateful coordination, storage, alarms and concurrency. | [Directory](https://www.skillsdirectory.com/authors/cloudflare) | [Original](https://github.com/cloudflare/skills/tree/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/durable-objects) | Apache-2.0 |
+| `wrangler` | Safe operations and troubleshooting for existing Wrangler projects. | [Directory](https://www.skillsdirectory.com/authors/cloudflare) | [Original](https://github.com/cloudflare/skills/tree/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/wrangler) | Apache-2.0 |
+| `turnstile-spin` | Front-end bot verification and backend Siteverify integration. | [Directory](https://www.skillsdirectory.com/authors/cloudflare) | [Original](https://github.com/cloudflare/skills/tree/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/turnstile-spin) | Apache-2.0 |
+| `cloudflare-email-service` | Email Sending and Email Routing configuration and troubleshooting. | [Directory](https://www.skillsdirectory.com/authors/cloudflare) | [Original](https://github.com/cloudflare/skills/tree/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/cloudflare-email-service) | Apache-2.0 |
+| `cloudflare-one-migrations` | Plan migration from VPN/SWG/SASE with parity and rollout checks. | [Directory](https://www.skillsdirectory.com/authors/cloudflare) | [Original](https://github.com/cloudflare/skills/tree/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/cloudflare-one-migrations) | Apache-2.0 |
+| `terraform-engineer` | IaC modules, state, plans and testing. | [Directory](https://www.skillsdirectory.com/authors/jeffallan) | [Original](https://github.com/Jeffallan/claude-skills/tree/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/terraform-engineer) | MIT |
+| `kubernetes-specialist` | K8s manifests, RBAC, network policies, Helm and troubleshooting. | [Directory](https://www.skillsdirectory.com/authors/jeffallan) | [Original](https://github.com/Jeffallan/claude-skills/tree/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/kubernetes-specialist) | MIT |
+| `sre-engineer` | SLIs/SLOs, error budgets and incident-response discipline. | [Directory](https://www.skillsdirectory.com/authors/jeffallan) | [Original](https://github.com/Jeffallan/claude-skills/tree/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/sre-engineer) | MIT |
+| `monitoring-expert` | Metrics, logs, traces, alert rules and monitoring dashboards. | [Directory](https://www.skillsdirectory.com/authors/jeffallan) | [Original](https://github.com/Jeffallan/claude-skills/tree/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/monitoring-expert) | MIT |
+| `security-reviewer` | Defensive security/code review with evidence and risk-ranked findings. | [Directory](https://www.skillsdirectory.com/authors/jeffallan) | [Original](https://github.com/Jeffallan/claude-skills/tree/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/security-reviewer) | MIT |
+| `playwright-expert` | Maintainable browser E2E tests, fixtures, mocks and flaky test diagnosis. | [Directory](https://www.skillsdirectory.com/authors/jeffallan) | [Original](https://github.com/Jeffallan/claude-skills/tree/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/playwright-expert) | MIT |
+| `test-master` | Testing architecture, coverage, mocking and regression strategy. | [Directory](https://www.skillsdirectory.com/authors/jeffallan) | [Original](https://github.com/Jeffallan/claude-skills/tree/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/test-master) | MIT |
+| `architecture-designer` | System architecture, diagrams, decisions and tradeoffs. | [Directory](https://www.skillsdirectory.com/authors/jeffallan) | [Original](https://github.com/Jeffallan/claude-skills/tree/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/architecture-designer) | MIT |
+| `api-designer` | OpenAPI, REST/GraphQL contracts and versioning. | [Directory](https://www.skillsdirectory.com/authors/jeffallan) | [Original](https://github.com/Jeffallan/claude-skills/tree/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/api-designer) | MIT |
+| `rag-architect` | Retrieval pipelines, hybrid search, reranking and evaluation. | [Directory](https://www.skillsdirectory.com/authors/jeffallan) | [Original](https://github.com/Jeffallan/claude-skills/tree/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/rag-architect) | MIT |
+| `spec-miner` | Extract verified specifications from undocumented codebases. | [Directory](https://www.skillsdirectory.com/authors/jeffallan) | [Original](https://github.com/Jeffallan/claude-skills/tree/2a775921812cc1621a104c29adc2a72d0d243b9d/plugin/skills/spec-miner) | MIT |
+| `aws-cloudwatch-investigation` | CloudWatch Logs Insights and metrics correlation for investigation. | [Directory](https://www.skillsdirectory.com/authors/github?page=7) | [Original](https://github.com/github/awesome-copilot/tree/162f673bfd07588d9b5ae48517b5327cbe93dc54/skills/aws-cloudwatch-investigation) | MIT |
+| `aws-resource-health-diagnose` | Resource health diagnosis and remediation recommendations. | [Directory](https://www.skillsdirectory.com/authors/github?page=7) | [Original](https://github.com/github/awesome-copilot/tree/162f673bfd07588d9b5ae48517b5327cbe93dc54/skills/aws-resource-health-diagnose) | MIT |
+| `aws-cost-optimize` | Read-only AWS cost opportunities and remediation drafts. | [Directory](https://www.skillsdirectory.com/authors/github?page=7) | [Original](https://github.com/github/awesome-copilot/tree/162f673bfd07588d9b5ae48517b5327cbe93dc54/skills/aws-cost-optimize) | MIT |
+| `ux` | Path-first UX audit, microcopy, accessibility and anti-dark-pattern checks. | [Directory](https://www.skillsdirectory.com/authors/mthines) | [Original](https://github.com/mthines/agent-skills/tree/8d39648b7437ddbc05869db89576c89be52569e7/skills/design/ux) | MIT |
+
+The selection is intentionally not a bulk import: Impeccable’s current native-engine launcher downloads and executes a platform binary and requires a separate dependency/engine review; existing animation and i18n skills already cover overlapping workflows. Turnstile’s directory grade was B, unlike many A-grade listings; the exact official pinned source contains credential-bearing helpers and an optional persistence helper, so the collection note explicitly prohibits automatic probing, creation and persistence. User-specific credentials and live account operations remain out of scope.
+
+### Expanded validation
+
+- Regenerated both catalogs; `python3 scripts/validate.py` checked 940 skills with zero problems (108 curated + 832 integrations). Named installation of all 28 additions into a fresh temporary directory succeeded; recursive equality checks passed.
+- Turnstile shell script syntax checks passed, and the three included offline persistence regression tests passed with a mocked Git command and temporary directories. No widget was created, authenticated probe performed, secrets read, or skill persisted globally.
+- Architecture/code-review/reference skills were checked for inventory, license and scope; no live account review, deployment, load test, chaos test or production incident investigation was run. No claim that every reference example is operationally correct or that all versions are compatible with a live system.
