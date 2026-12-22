@@ -5,14 +5,14 @@ Every skill carries 1 to 3 use-case tags from a fixed list. The tags live in [`t
 - [`web-app`](#web-app) (12): Building websites and web apps: front-end frameworks, components, app structure
 - [`backend`](#backend) (18): Server logic and data: APIs, databases, sync, money, deletion and access rules
 - [`ui-design`](#ui-design) (24): Layout, look and UX: design systems, themes, visual design, images
-- [`motion`](#motion) (8): Animation and video
+- [`motion`](#motion) (10): Animation and video
 - [`mobile`](#mobile) (9): Phone apps and phone-first web apps, iOS and Android
 - [`rtl-i18n`](#rtl-i18n) (2): Right-to-left and multilingual apps, Persian, localisation
 - [`accessibility`](#accessibility) (7): WCAG audits, fixes and accessible UI
-- [`qa-testing`](#qa-testing) (21): Testing, QA passes and proving a change works
+- [`qa-testing`](#qa-testing) (22): Testing, QA passes and proving a change works
 - [`deploy-ops`](#deploy-ops) (20): Shipping and running in production, Cloudflare
 - [`security`](#security) (13): Uploads, permissions, secrets and store or release security checks
-- [`ai-llm`](#ai-llm) (5): Calling AI models: gateways, output validation, tracing
+- [`ai-llm`](#ai-llm) (7): Calling AI models: gateways, output validation, tracing
 - [`telegram-bot`](#telegram-bot) (7): Telegram bots, messages, widgets and testing
 - [`agent-tools`](#agent-tools) (7): Building skills and MCP servers, and improving how you work with agents
 - [`documents`](#documents) (6): Word, PDF, slides and spreadsheets
@@ -101,6 +101,7 @@ Animation and video.
 
 | Skill | What it does |
 |---|---|
+| [`ai-video-generation`](../skills/ai-video-generation/SKILL.md) | Generate AI videos with Google Veo, Seedance 2.5, Kling, HappyHorse, Wan, Grok and 40+ models via inference.sh CLI. Models: Veo 3.1, Seedance 2.5, Kling v4, Runway Gen-4.5, FLUX 3 Video, HappyHorse 1.0, Wan 2.7, Grok... |
 | [`animate`](../skills/animate/SKILL.md) | Generate animated videos and motion graphics from natural language descriptions. Creates a standalone Vite + React project with Framer Motion scenes that auto-play in the browser. Use when the user wants to create ani... |
 | [`apple-design`](../skills/apple-design/SKILL.md) | Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible t... |
 | [`emil-design-eng`](../skills/emil-design-eng/SKILL.md) | This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great. |
@@ -108,6 +109,7 @@ Animation and video.
 | [`remotion`](../skills/remotion/SKILL.md) | Best practices and comprehensive guide for Remotion - programmatic video creation in React with animations, compositions, and media handling |
 | [`screencast`](../skills/screencast/SKILL.md) | Records reviewable browser videos — a cursor, click ring, and step captions drawn on the page, dead waits cut, H.264 mp4 out, a per-step timings file and contact sheet beside it — for a scripted scene list (with anima... |
 | [`slack-gif-creator`](../skills/slack-gif-creator/SKILL.md) | Toolkit for creating animated GIFs optimized for Slack, with validators for size constraints and composable animation primitives. This skill applies when users request animated GIFs or emoji animations for Slack from... |
+| [`watch`](../skills/watch/SKILL.md) | Watch a video (URL or local path). Downloads with yt-dlp, extracts auto-scaled frames with ffmpeg, pulls the transcript from captions (or local WhisperX / cloud Whisper fallback), and hands the result to the agent so... |
 | [`web-animation-design`](../skills/web-animation-design/SKILL.md) | Design and implement web animations that feel natural and purposeful. Use this skill proactively whenever the user asks questions about animations, motion, easing, timing, duration, springs, transitions, or animation... |
 
 ## mobile
@@ -174,6 +176,7 @@ Testing, QA passes and proving a change works.
 | [`sre-engineer`](../skills/sre-engineer/SKILL.md) | Defines service level objectives, creates error budget policies, designs incident response procedures, develops capacity models, and produces monitoring configurations and automation scripts for production systems. Us... |
 | [`telegram-bot-on-workers-testing`](../skills/telegram-bot-on-workers-testing/SKILL.md) | Builds and tests a Telegram bot that runs as a webhook on a Cloudflare Worker without touching Telegram: a mock mode that records every Bot API call to an outbox, a contract checker for Bot API limits (callback_data 6... |
 | [`test-master`](../skills/test-master/SKILL.md) | Generates test files, creates mocking strategies, analyzes code coverage, designs test architectures, and produces test plans and defect reports across functional, performance, and security testing disciplines. Use wh... |
+| [`watch`](../skills/watch/SKILL.md) | Watch a video (URL or local path). Downloads with yt-dlp, extracts auto-scaled frames with ffmpeg, pulls the transcript from captions (or local WhisperX / cloud Whisper fallback), and hands the result to the agent so... |
 | [`web-perf`](../skills/web-perf/SKILL.md) | Audit, diagnose, or optimize website loading and interaction performance, Core Web Vitals, and Lighthouse performance scores. |
 | [`webapp-testing`](../skills/webapp-testing/SKILL.md) | Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs. |
 
@@ -231,10 +234,12 @@ Calling AI models: gateways, output validation, tracing.
 | Skill | What it does |
 |---|---|
 | [`agents-sdk`](../skills/agents-sdk/SKILL.md) | Build, debug, or review Cloudflare Agents SDK applications using the agents package. |
+| [`ai-video-generation`](../skills/ai-video-generation/SKILL.md) | Generate AI videos with Google Veo, Seedance 2.5, Kling, HappyHorse, Wan, Grok and 40+ models via inference.sh CLI. Models: Veo 3.1, Seedance 2.5, Kling v4, Runway Gen-4.5, FLUX 3 Video, HappyHorse 1.0, Wan 2.7, Grok... |
 | [`langsmith-fetch`](../skills/langsmith-fetch/SKILL.md) | Debug LangChain and LangGraph agents by fetching execution traces from LangSmith Studio. Use when debugging agent behavior, investigating errors, analyzing tool calls, checking memory operations, or examining agent pe... |
 | [`llm-output-contracts`](../skills/llm-output-contracts/SKILL.md) | Rules and a tested validator for server-side AI model features: the model never writes URLs (the server builds every link from validated fields, encoded, on allow-listed hosts), replies are one JSON object validated a... |
 | [`multi-model-ai-gateway`](../skills/multi-model-ai-gateway/SKILL.md) | Design or review a Cloudflare Worker (or similar edge-function) endpoint that calls an LLM on behalf of an app — provider/model dispatch, caching, cost control, and output validation. Use whenever building or reviewin... |
 | [`rag-architect`](../skills/rag-architect/SKILL.md) | Designs and implements production-grade RAG systems by chunking documents, generating embeddings, configuring vector stores, building hybrid search pipelines, applying reranking, and evaluating retrieval quality. Use... |
+| [`watch`](../skills/watch/SKILL.md) | Watch a video (URL or local path). Downloads with yt-dlp, extracts auto-scaled frames with ffmpeg, pulls the transcript from captions (or local WhisperX / cloud Whisper fallback), and hands the result to the agent so... |
 
 ## telegram-bot
 

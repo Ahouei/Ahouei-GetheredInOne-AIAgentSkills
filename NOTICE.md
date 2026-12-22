@@ -55,3 +55,12 @@ Service and product names in the `*-automation` skills (Spotify, Slack, Stripe, 
 ## Not covered
 
 Composio, Rube and the connected services have their own terms of service and pricing. Using the integration skills requires accepting those separately.
+
+## Video workflow additions (December 23, 2026)
+
+| Skill | Pinned upstream | License and provenance |
+|---|---|---|
+| `watch` | [bradautomates/claude-video@03ceb42](https://github.com/bradautomates/claude-video/tree/03ceb42f7fa2c4439aca01752118044baabffb8f/skills/watch) | MIT, copyright Bradley Bonanno; original root LICENSE preserved inside skill. No marketplace hooks imported. |
+| `ai-video-generation` | [inference-sh/skills@ad7935d](https://github.com/inference-sh/skills/tree/ad7935d9a1972c81b87fa00deb27869b0524e371/tools/video/ai-video-generation) | Explicit MIT declaration and MIT text link from upstream README; retained in UPSTREAM-LICENSE.md. No standalone license file or named copyright notice was present; no notice fabricated. |
+
+Both SKILL.md files contain marked local approval/privacy notes; watch key handling is adapted to avoid secrets in chat. All bundled script files are unchanged. See [video workflow review](docs/VIDEO-STUDIO.md).

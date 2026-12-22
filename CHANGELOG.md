@@ -5,9 +5,13 @@ Dates below describe changes included in the proposed collection consolidation, 
 ## Unreleased — Skills Hub
 
 - New compact home page, English and Persian quick starts, preserved detailed guide, contribution and security policies, and maintainer playbook.
-- Added ten named workflow profiles, offline searchable skill browser, machine-readable metadata index and catalog command line.
+- Added eleven named workflow profiles, offline searchable skill browser, machine-readable metadata index and catalog command line.
 - Added read-only collection validation workflow and fixture tests; hardened installer selection and preserved existing path conventions.
 - Combined the December 22 document skill replacement (PR #5) and 28 extra curated skills (PR #6) in a single review branch. 940 skills: 108 curated, 832 integrations; +1 support folder. Source links and licenses retained.
+
+### December 23, 2026 — video workflows
+
+- Added pinned `ai-video-generation` and `watch` skill folders, an AI Video Studio profile and source/permission documentation. Collection now contains 942 skills (110 curated, 832 integrations). No live service or external media access was tested.
 
 ### December 22, 2026 — reviewed updates included
 

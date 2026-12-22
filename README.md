@@ -3,7 +3,7 @@
 **A practical library of reusable AI-agent workflows.** Find, review, and install a small set of skills for the work in front of you, rather than loading an entire directory blindly.
 
 <!-- collection-stats:start -->
-| **940 skills** | **108 curated** | **832 integrations** | **10 workflow profiles** |
+| **942 skills** | **110 curated** | **832 integrations** | **11 workflow profiles** |
 |---:|---:|---:|---:|
 | 17 categories | Engineering · Design · AI | Composio/Rube-powered | Pick a focused bundle |
 <!-- collection-stats:end -->
@@ -12,6 +12,7 @@
 
 <a id="the-80-curated-skills"></a>
 <a id="the-108-curated-skills"></a>
+<a id="the-110-curated-skills"></a>
 
 ## Choose the right skills
 
@@ -27,6 +28,7 @@
 | Word, PDF, slides and spreadsheets | `documents` |
 | API design, data sync and transactions | `product-backend` |
 | Telegram Bots | `telegram` |
+| AI video generation, motion, and review | `video-studio` |
 
 Profiles are optional named bundles from [`profiles.json`](profiles.json). They do not install anything by themselves or grant access to apps or accounts. Open the **[full catalog](docs/CATALOG.md)** for every folder or download the **[offline skill browser](docs/skill-browser.html)** and open it locally to search, filter and build a named install command. GitHub displays the HTML source; use Download raw file for the interactive view. Its source links target the main branch.
 
@@ -79,6 +81,7 @@ Skills remain at their original `skills/<name>/SKILL.md` paths. Categories and p
 - **[Maintenance](docs/MAINTENANCE.md)** – import, license verification, validation, releases and dependency review.
 - **[Licensing](docs/LICENSING.md)** and [NOTICE](NOTICE.md) – per-source terms and limits; no blanket license is asserted.
 - **[Security](SECURITY.md)**, **[Contributing](CONTRIBUTING.md)** and [changelog](CHANGELOG.md).
+- **[Video workflow and provenance](docs/VIDEO-STUDIO.md)** – two new skills, setup boundaries and video workflow.
 - **[Skills Directory curation review](docs/SKILLS-DIRECTORY-2026-12-22.md)** – pinned sources and tests for the 28 added skills.
 
 <a id="licensing-and-attribution"></a>
