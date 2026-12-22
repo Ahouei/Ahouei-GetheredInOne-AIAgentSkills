@@ -1,0 +1,29 @@
+name: Validate skill collection
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout (pinned)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate metadata and profiles
+        run: python3 scripts/validate.py
+      - name: Regenerate indexes
+        run: |
+          python3 scripts/generate_catalog.py
+          python3 scripts/generate_hub.py
+          git diff --exit-code -- README.md docs/CATALOG.md docs/BY-USE-CASE.md docs/skills-index.json docs/skill-browser.html
+      - name: Test collection tooling (no imported skill execution)
+        run: |
+          python3 -m unittest discover -s tests -v
+          node tests/skill_browser.test.cjs
