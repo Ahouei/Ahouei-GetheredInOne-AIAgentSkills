@@ -37,6 +37,17 @@ The four MIT sources do not ship a license file inside each skill folder in this
 
 See the [selection and verification report](docs/SKILLS-DIRECTORY-2026-12-22.md) for directory listings, scope and limitations.
 
+### Expanded selection
+
+| Skills | Pinned upstream | Licence |
+|---|---|---|
+| `agents-sdk`, `durable-objects`, `wrangler`, `turnstile-spin`, `cloudflare-email-service`, `cloudflare-one-migrations` | [cloudflare/skills@632f781](https://github.com/cloudflare/skills/tree/632f781b4a1f889050af7dbf70e83375135ba1ad) | Apache-2.0; upstream license included in each folder. |
+| `terraform-engineer`, `kubernetes-specialist`, `sre-engineer`, `monitoring-expert`, `security-reviewer`, `playwright-expert`, `test-master`, `architecture-designer`, `api-designer`, `rag-architect`, `spec-miner` | [Jeffallan/claude-skills@2a77592](https://github.com/Jeffallan/claude-skills/tree/2a775921812cc1621a104c29adc2a72d0d243b9d) | MIT; upstream license included in each folder. |
+| `aws-cloudwatch-investigation`, `aws-resource-health-diagnose`, `aws-cost-optimize` | [github/awesome-copilot@162f673](https://github.com/github/awesome-copilot/tree/162f673bfd07588d9b5ae48517b5327cbe93dc54) | MIT; upstream license included in each folder. |
+| `ux` | [mthines/agent-skills@8d39648](https://github.com/mthines/agent-skills/tree/8d39648b7437ddbc05869db89576c89be52569e7) | MIT; upstream license included in each folder. |
+
+All 21 expanded skills retain full upstream folders and license; each `SKILL.md` carries a marked local scope/authorization note. The other source files are unmodified.
+
 ## Trademarks
 
 Service and product names in the `*-automation` skills (Spotify, Slack, Stripe, and so on) belong to their owners. Their appearance here does not imply endorsement.

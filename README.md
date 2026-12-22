@@ -1,6 +1,6 @@
 # Ahouei-GetheredInOne-AIAgentSkills
 
-**One repository, 919 ready-to-install agent skills.** A curated set of 87 hand-picked skills (documents, design, mobile and iOS design, accessibility, React, Telegram bots, Cloudflare, production web app patterns, testing, writing, productivity) plus 832 app-integration skills that let an agent work inside tools like Spotify, Slack, Stripe, Notion, HubSpot and hundreds more.
+**One repository, 940 ready-to-install agent skills.** A curated set of 108 hand-picked skills (documents, design, mobile and iOS design, accessibility, React, Telegram bots, Cloudflare, production web app patterns, testing, writing, productivity) plus 832 app-integration skills that let an agent work inside tools like Spotify, Slack, Stripe, Notion, HubSpot and hundreds more.
 
 Everything is a plain folder with a `SKILL.md` file in it, so it works with any agent that supports the Claude Skills format. Claude Code is the primary target.
 
@@ -15,7 +15,7 @@ Everything is a plain folder with a `SKILL.md` file in it, so it works with any 
 - [At a glance](#at-a-glance)
 - [Quick start](#quick-start)
 - [How skills work](#how-skills-work)
-- [The 87 curated skills](#the-87-curated-skills)
+- [The 108 curated skills](#the-108-curated-skills)
 - [The 832 app-integration skills](#the-832-app-integration-skills)
 - [Browse by use case](#browse-by-use-case)
 - [Repository layout](#repository-layout)
@@ -30,11 +30,11 @@ Everything is a plain folder with a `SKILL.md` file in it, so it works with any 
 
 | | Count | Needs an account? |
 |---|---:|---|
-| Curated skills: documents, design, mobile and iOS design, accessibility, React, Telegram bots, Cloudflare, web app patterns, dev tooling, writing, productivity | 87 | Mostly no |
+| Curated skills: documents, design, mobile and iOS design, accessibility, React, Telegram bots, Cloudflare, web app patterns, dev tooling, writing, productivity | 108 | Mostly no |
 | App-integration skills (`*-automation`) | 832 | Yes: a Composio account and the Rube MCP server |
 | Support folder (`shared/`, read by the accessibility skills) | 1 | n/a |
 | Slash commands that drive the mobile skills (`commands/`) | 5 | No |
-| **Total skill folders** | **919** (+1 support folder) | |
+| **Total skill folders** | **940** (+1 support folder) | |
 
 Size on disk is about 21 MB, mostly fonts, templates and data files bundled with a few skills (`canvas-design`, `ui-ux-pro-max`, `theme-factory`, the document skills).
 
@@ -50,10 +50,10 @@ cd Ahouei-GetheredInOne-AIAgentSkills
 scripts/install.sh                 # all skills -> ~/.claude/skills (every project)
 ```
 
-Installing all 919 means the agent sees 919 skill descriptions at startup. If you do not use Composio, install the curated set instead:
+Installing all 940 means the agent sees 940 skill descriptions at startup. If you do not use Composio, install the curated set instead:
 
 ```bash
-scripts/install.sh --core          # the 87 curated skills (+ shared/) only
+scripts/install.sh --core          # the 108 curated skills (+ shared/) only
 ```
 
 ### Other ways to install
@@ -103,7 +103,7 @@ The agent reads only the `name` and `description` of every installed skill up fr
 
 ---
 
-## The 87 curated skills
+## The 108 curated skills
 
 ### Documents and files (Anthropic)
 
@@ -256,7 +256,7 @@ Matching slash commands live in [`commands/`](commands): `onboarding`, `paywall`
 
 ### Skills Directory selections: architecture, CI and browser evidence
 
-Seven selected skills from original upstream repositories, with licenses and pinned provenance in [the import review](docs/SKILLS-DIRECTORY-2026-12-22.md).
+Twenty-eight selected skills from original upstream repositories, with licenses and pinned provenance in [the import review](docs/SKILLS-DIRECTORY-2026-12-22.md).
 
 | Skill | What it does |
 |---|---|
@@ -267,6 +267,33 @@ Seven selected skills from original upstream repositories, with licenses and pin
 | [`screencast`](skills/screencast) | Captioned browser interaction videos, timing files, frame sheets and screenshot callouts. |
 | [`gh-fix-ci`](skills/gh-fix-ci) | Diagnose failing GitHub Actions checks; scoped fixes after approval. |
 | [`gh-address-comments`](skills/gh-address-comments) | Retrieve and triage PR review threads, then address selected comments. |
+
+
+Additional specialists from the same curation:
+
+| Skill | What it does |
+|---|---|
+| [`agents-sdk`](skills/agents-sdk) | Build stateful AI agent applications on Cloudflare. |
+| [`durable-objects`](skills/durable-objects) | Stateful coordination, storage, alarms and concurrency. |
+| [`wrangler`](skills/wrangler) | Safe operations and troubleshooting for existing Wrangler projects. |
+| [`turnstile-spin`](skills/turnstile-spin) | Front-end bot verification and backend Siteverify integration. |
+| [`cloudflare-email-service`](skills/cloudflare-email-service) | Email Sending and Email Routing configuration and troubleshooting. |
+| [`cloudflare-one-migrations`](skills/cloudflare-one-migrations) | Plan migration from VPN/SWG/SASE with parity and rollout checks. |
+| [`terraform-engineer`](skills/terraform-engineer) | IaC modules, state, plans and testing. |
+| [`kubernetes-specialist`](skills/kubernetes-specialist) | K8s manifests, RBAC, network policies, Helm and troubleshooting. |
+| [`sre-engineer`](skills/sre-engineer) | SLIs/SLOs, error budgets and incident-response discipline. |
+| [`monitoring-expert`](skills/monitoring-expert) | Metrics, logs, traces, alert rules and monitoring dashboards. |
+| [`security-reviewer`](skills/security-reviewer) | Defensive security/code review with evidence and risk-ranked findings. |
+| [`playwright-expert`](skills/playwright-expert) | Maintainable browser E2E tests, fixtures, mocks and flaky test diagnosis. |
+| [`test-master`](skills/test-master) | Testing architecture, coverage, mocking and regression strategy. |
+| [`architecture-designer`](skills/architecture-designer) | System architecture, diagrams, decisions and tradeoffs. |
+| [`api-designer`](skills/api-designer) | OpenAPI, REST/GraphQL contracts and versioning. |
+| [`rag-architect`](skills/rag-architect) | Retrieval pipelines, hybrid search, reranking and evaluation. |
+| [`spec-miner`](skills/spec-miner) | Extract verified specifications from undocumented codebases. |
+| [`aws-cloudwatch-investigation`](skills/aws-cloudwatch-investigation) | CloudWatch Logs Insights and metrics correlation for investigation. |
+| [`aws-resource-health-diagnose`](skills/aws-resource-health-diagnose) | Resource health diagnosis and remediation recommendations. |
+| [`aws-cost-optimize`](skills/aws-cost-optimize) | Read-only AWS cost opportunities and remediation drafts. |
+| [`ux`](skills/ux) | Path-first UX audit, microcopy, accessibility and anti-dark-pattern checks. |
 
 ### Connecting to apps
 
@@ -319,7 +346,7 @@ The 832 `*-automation` skills get `app-integration` automatically; every other s
 .
 ├── README.md
 ├── NOTICE.md                  Sources, licenses and attribution
-├── skills/                    920 folders: 919 skills + shared/
+├── skills/                    941 folders: 940 skills + shared/
 │   ├── <skill-name>/
 │   │   ├── SKILL.md           Required: name, description, instructions
 │   │   └── ...                Optional scripts, templates, references
@@ -354,7 +381,7 @@ To add a skill, create `skills/<name>/SKILL.md` (the `skill-creator` skill in th
 A skill is instructions plus, sometimes, scripts the agent will run. Treat installing one like installing a dependency.
 
 - **Review before you install**, especially skills that ship scripts: `mobile-release-check`, `artifacts-builder`, `docx`, `pdf`, `pptx`, `xlsx`, `mcp-builder`, `skill-creator`, `slack-gif-creator`, `ui-ux-pro-max`, `video-downloader`, `webapp-testing`, `tg-widgets`, `tg-rich-messages`, `tg-bot-ops`, `remotion`, and the production web app pattern skills that ship scripts (`persian-rtl-app-polish`, `exact-money-splitting`, `api-contract-test-harness`, `telegram-bot-on-workers-testing`, `llm-output-contracts`, `browser-look-matrix-qa`, `qa-report-to-deploy`, `open-licence-icon-sourcing`).
-- **Prefer a small install.** `--core` or named skills expose far less than all 919.
+- **Prefer a small install.** `--core` or named skills expose far less than all 940.
 - **Integration skills touch real accounts** through a third-party gateway. Only connect services you intend to automate, and use the narrowest permissions the service offers.
 - **Content comes from third parties** (see below) and is bundled as found. It was not security-reviewed here.
 - Pin to a commit if you rely on this repository, since skills can change on `main`.
@@ -385,6 +412,9 @@ This repository is a **collection**. It does not relicense anything: each skill 
 | `gh-fix-ci`, `gh-address-comments` | OpenAI (`openai/skills`) | Apache-2.0 (license in each folder) |
 | `screencast` | Mads Thines (`mthines/agent-skills`) | MIT (license in folder) |
 | `aws-well-architected-review` | GitHub (`github/awesome-copilot`) | MIT (license in folder) |
+| Additional Skills Directory Cloudflare specialists | Cloudflare (`cloudflare/skills`) | Apache-2.0 (per-folder copy) |
+| Jeffallan infrastructure, QA and architecture specialists | `Jeffallan/claude-skills` | MIT (per-folder copy) |
+| Additional AWS review / UX skills | GitHub (`github/awesome-copilot`), Mads Thines (`mthines/agent-skills`) | MIT (per-folder copy) |
 | Other curated skills and all `*-automation` skills | Composio's *Awesome Claude Skills* collection | Apache-2.0 for the collection. Individual skills may differ, so check each folder. |
 
 MIT and Apache-2.0 both require keeping the copyright and license notices. The upstream `LICENSE` text for the MIT sources is not copied into every folder, so keep the attribution above and in `NOTICE.md` if you redistribute.
