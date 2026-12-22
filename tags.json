@@ -101,6 +101,13 @@
     "web-animation-design": ["motion", "ui-design"],
     "web-design-guidelines": ["ui-design", "accessibility"],
     "webapp-testing": ["qa-testing", "web-app"],
+    "aws-well-architected-review": ["security", "deploy-ops"],
+    "cloudflare-one": ["security", "deploy-ops"],
+    "gh-address-comments": ["agent-tools", "qa-testing"],
+    "gh-fix-ci": ["qa-testing", "deploy-ops"],
+    "screencast": ["motion", "qa-testing"],
+    "web-perf": ["web-app", "qa-testing"],
+    "workers-best-practices": ["deploy-ops", "backend", "security"],
     "xlsx": ["documents"]
   }
 }

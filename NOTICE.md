@@ -26,6 +26,17 @@ This repository bundles third-party agent skills. It is a collection and does no
 
 The four MIT sources do not ship a license file inside each skill folder in this repository. The MIT license requires the copyright notice and permission text to travel with copies; when you redistribute these skills, include the license from the upstream repository linked above.
 
+## Skills Directory selections (December 22, 2026)
+
+| Skills | Upstream pinned revision | License |
+|---|---|---|
+| `cloudflare-one`, `workers-best-practices`, `web-perf` | [cloudflare/skills@632f781](https://github.com/cloudflare/skills/tree/632f781b4a1f889050af7dbf70e83375135ba1ad) | Apache-2.0; upstream license copied into each folder. |
+| `gh-fix-ci`, `gh-address-comments` | [openai/skills@49f948f](https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431) | Apache-2.0; original licenses preserved. Local authorization adaptation in `gh-address-comments/SKILL.md`. |
+| `screencast` | [mthines/agent-skills@8d39648](https://github.com/mthines/agent-skills/tree/8d39648b7437ddbc05869db89576c89be52569e7) | MIT; upstream license copied into folder. |
+| `aws-well-architected-review` | [github/awesome-copilot@162f673](https://github.com/github/awesome-copilot/tree/162f673bfd07588d9b5ae48517b5327cbe93dc54) | MIT; upstream license copied into folder. Local read-only/authorization guardrails added. |
+
+See the [selection and verification report](docs/SKILLS-DIRECTORY-2026-12-22.md) for directory listings, scope and limitations.
+
 ## Trademarks
 
 Service and product names in the `*-automation` skills (Spotify, Slack, Stripe, and so on) belong to their owners. Their appearance here does not imply endorsement.
