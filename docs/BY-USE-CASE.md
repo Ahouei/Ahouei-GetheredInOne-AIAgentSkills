@@ -4,15 +4,15 @@ Every skill carries 1 to 3 use-case tags from a fixed list. The tags live in [`t
 
 - [`web-app`](#web-app) (12): Building websites and web apps: front-end frameworks, components, app structure
 - [`backend`](#backend) (18): Server logic and data: APIs, databases, sync, money, deletion and access rules
-- [`ui-design`](#ui-design) (24): Layout, look and UX: design systems, themes, visual design, images
-- [`motion`](#motion) (10): Animation and video
+- [`ui-design`](#ui-design) (25): Layout, look and UX: design systems, themes, visual design, images
+- [`motion`](#motion) (12): Animation and video
 - [`mobile`](#mobile) (9): Phone apps and phone-first web apps, iOS and Android
 - [`rtl-i18n`](#rtl-i18n) (2): Right-to-left and multilingual apps, Persian, localisation
 - [`accessibility`](#accessibility) (7): WCAG audits, fixes and accessible UI
 - [`qa-testing`](#qa-testing) (22): Testing, QA passes and proving a change works
 - [`deploy-ops`](#deploy-ops) (20): Shipping and running in production, Cloudflare
 - [`security`](#security) (13): Uploads, permissions, secrets and store or release security checks
-- [`ai-llm`](#ai-llm) (7): Calling AI models: gateways, output validation, tracing
+- [`ai-llm`](#ai-llm) (8): Calling AI models: gateways, output validation, tracing
 - [`telegram-bot`](#telegram-bot) (7): Telegram bots, messages, widgets and testing
 - [`agent-tools`](#agent-tools) (7): Building skills and MCP servers, and improving how you work with agents
 - [`documents`](#documents) (6): Word, PDF, slides and spreadsheets
@@ -85,6 +85,7 @@ Layout, look and UX: design systems, themes, visual design, images.
 | [`ios-review`](../skills/ios-review/SKILL.md) | Review an existing iPhone app screen or flow and list what to fix, most important first: navigation, layout and safe areas, touch targets, Dynamic Type, dark mode, accessibility, missing states, permissions, paywall a... |
 | [`ios-screens`](../skills/ios-screens/SKILL.md) | Build iPhone app screens that feel native instead of like a website in an app. Use when designing or building iOS UI in SwiftUI, UIKit, React Native, Expo or Flutter: navigation and tab bars, lists, forms, sheets, onb... |
 | [`mobile-design-system`](../skills/mobile-design-system/SKILL.md) | Bootstrap a complete, extendable design system for a BRAND-NEW mobile app and let the user pick a theme fast. The reference guideline is chosen by target platform — Android → Material Design, iOS → Apple HIG, cross-pl... |
+| [`music-video`](../skills/music-video/SKILL.md) | Make a full-length music video for a song, drawn entirely from CODE (p5.js in headless Chrome: a hand-painted p5.brush cartoon, or crisp vector motion design via --style, ffmpeg for audio), with no AI image/video gene... |
 | [`open-licence-icon-sourcing`](../skills/open-licence-icon-sourcing/SKILL.md) | Finds, licence-checks, extracts and ships free emoji, icon and avatar sets (Fluent Emoji, Twemoji, Noto, OpenMoji, Iconify packages) as small static SVGs with recorded attribution, safe serving, and a letter fallback.... |
 | [`persian-rtl-app-polish`](../skills/persian-rtl-app-polish/SKILL.md) | Makes a bilingual Persian/English (RTL-first) web app or PWA feel native on a phone: paired fa/en string tables, CSS logical properties, Persian digits out and Persian/Arabic-Indic digits in, LTR islands for amounts,... |
 | [`premium-web-design`](../skills/premium-web-design/SKILL.md) | Create premium, Awwwards-quality website designs as React (.jsx) components that look like they were built by a top-tier agency charging $50k+ per project. Use this skill whenever the user asks for a website, landing... |
@@ -105,10 +106,12 @@ Animation and video.
 | [`animate`](../skills/animate/SKILL.md) | Generate animated videos and motion graphics from natural language descriptions. Creates a standalone Vite + React project with Framer Motion scenes that auto-play in the browser. Use when the user wants to create ani... |
 | [`apple-design`](../skills/apple-design/SKILL.md) | Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible t... |
 | [`emil-design-eng`](../skills/emil-design-eng/SKILL.md) | This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great. |
+| [`music-video`](../skills/music-video/SKILL.md) | Make a full-length music video for a song, drawn entirely from CODE (p5.js in headless Chrome: a hand-painted p5.brush cartoon, or crisp vector motion design via --style, ffmpeg for audio), with no AI image/video gene... |
 | [`premium-web-design`](../skills/premium-web-design/SKILL.md) | Create premium, Awwwards-quality website designs as React (.jsx) components that look like they were built by a top-tier agency charging $50k+ per project. Use this skill whenever the user asks for a website, landing... |
 | [`remotion`](../skills/remotion/SKILL.md) | Best practices and comprehensive guide for Remotion - programmatic video creation in React with animations, compositions, and media handling |
 | [`screencast`](../skills/screencast/SKILL.md) | Records reviewable browser videos — a cursor, click ring, and step captions drawn on the page, dead waits cut, H.264 mp4 out, a per-step timings file and contact sheet beside it — for a scripted scene list (with anima... |
 | [`slack-gif-creator`](../skills/slack-gif-creator/SKILL.md) | Toolkit for creating animated GIFs optimized for Slack, with validators for size constraints and composable animation primitives. This skill applies when users request animated GIFs or emoji animations for Slack from... |
+| [`varg-music-video`](../skills/varg-music-video/SKILL.md) | Directs an AI music video or a song-driven promo end to end on varg, the way the most-watched AI music videos are made: measure the song (beat grid, word timings), pitch the concept, cast and lock character references... |
 | [`watch`](../skills/watch/SKILL.md) | Watch a video (URL or local path). Downloads with yt-dlp, extracts auto-scaled frames with ffmpeg, pulls the transcript from captions (or local WhisperX / cloud Whisper fallback), and hands the result to the agent so... |
 | [`web-animation-design`](../skills/web-animation-design/SKILL.md) | Design and implement web animations that feel natural and purposeful. Use this skill proactively whenever the user asks questions about animations, motion, easing, timing, duration, springs, transitions, or animation... |
 
@@ -239,6 +242,7 @@ Calling AI models: gateways, output validation, tracing.
 | [`llm-output-contracts`](../skills/llm-output-contracts/SKILL.md) | Rules and a tested validator for server-side AI model features: the model never writes URLs (the server builds every link from validated fields, encoded, on allow-listed hosts), replies are one JSON object validated a... |
 | [`multi-model-ai-gateway`](../skills/multi-model-ai-gateway/SKILL.md) | Design or review a Cloudflare Worker (or similar edge-function) endpoint that calls an LLM on behalf of an app — provider/model dispatch, caching, cost control, and output validation. Use whenever building or reviewin... |
 | [`rag-architect`](../skills/rag-architect/SKILL.md) | Designs and implements production-grade RAG systems by chunking documents, generating embeddings, configuring vector stores, building hybrid search pipelines, applying reranking, and evaluating retrieval quality. Use... |
+| [`varg-music-video`](../skills/varg-music-video/SKILL.md) | Directs an AI music video or a song-driven promo end to end on varg, the way the most-watched AI music videos are made: measure the song (beat grid, word timings), pitch the concept, cast and lock character references... |
 | [`watch`](../skills/watch/SKILL.md) | Watch a video (URL or local path). Downloads with yt-dlp, extracts auto-scaled frames with ffmpeg, pulls the transcript from captions (or local WhisperX / cloud Whisper fallback), and hands the result to the agent so... |
 
 ## telegram-bot

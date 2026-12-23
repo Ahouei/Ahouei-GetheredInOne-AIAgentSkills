@@ -14,7 +14,7 @@ Profiles group existing folders for a practical job. They are metadata only, not
 | `documents` | Word, PDF, spreadsheet and slides |
 | `product-backend` | APIs, access control, synchronization and transactions |
 | `telegram` | Telegram Bot API, presentation and test workflows |
-| `video-studio` | AI video generation, rendering timelines, screen recordings, video evidence |
+| `video-studio` | AI or code-drawn music videos, generation, precise editing, screen recording and video review |
 
 ```bash
 python3 scripts/skill_catalog.py profiles

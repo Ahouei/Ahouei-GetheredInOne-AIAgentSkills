@@ -2,7 +2,7 @@
 
 # Ahouei-GetheredInOne-AIAgentSkills
 
-**One repository, 942 ready-to-install agent skills.** A curated set of 110 hand-picked skills (documents, design, mobile and iOS design, accessibility, React, Telegram bots, Cloudflare, production web app patterns, testing, writing, productivity) plus 832 app-integration skills that let an agent work inside tools like Spotify, Slack, Stripe, Notion, HubSpot and hundreds more.
+**One repository, 944 ready-to-install agent skills.** A curated set of 112 hand-picked skills (documents, design, mobile and iOS design, accessibility, React, Telegram bots, Cloudflare, production web app patterns, testing, writing, productivity) plus 832 app-integration skills that let an agent work inside tools like Spotify, Slack, Stripe, Notion, HubSpot and hundreds more.
 
 Everything is a plain folder with a `SKILL.md` file in it, so it works with any agent that supports the Claude Skills format. Claude Code is the primary target.
 
@@ -17,7 +17,7 @@ Everything is a plain folder with a `SKILL.md` file in it, so it works with any 
 - [At a glance](#at-a-glance)
 - [Quick start](#quick-start)
 - [How skills work](#how-skills-work)
-- [The 110 curated skills](#the-110-curated-skills)
+- [The 112 curated skills](#the-112-curated-skills)
 - [The 832 app-integration skills](#the-832-app-integration-skills)
 - [Browse by use case](#browse-by-use-case)
 - [Repository layout](#repository-layout)
@@ -32,11 +32,11 @@ Everything is a plain folder with a `SKILL.md` file in it, so it works with any 
 
 | | Count | Needs an account? |
 |---|---:|---|
-| Curated skills: documents, design, mobile and iOS design, accessibility, React, Telegram bots, Cloudflare, web app patterns, dev tooling, writing, productivity | 110 | Mostly no |
+| Curated skills: documents, design, mobile and iOS design, accessibility, React, Telegram bots, Cloudflare, web app patterns, dev tooling, writing, productivity | 112 | Mostly no |
 | App-integration skills (`*-automation`) | 832 | Yes: a Composio account and the Rube MCP server |
 | Support folder (`shared/`, read by the accessibility skills) | 1 | n/a |
 | Slash commands that drive the mobile skills (`commands/`) | 5 | No |
-| **Total skill folders** | **942** (+1 support folder) | |
+| **Total skill folders** | **944** (+1 support folder) | |
 
 Size on disk varies by revision; fonts, templates and data files account for much of the bundle. You can measure your checkout with `du -sh skills`.
 
@@ -52,10 +52,10 @@ cd Ahouei-GetheredInOne-AIAgentSkills
 scripts/install.sh                 # all skills -> ~/.claude/skills (every project)
 ```
 
-Installing all 942 means the agent sees 942 skill descriptions at startup. If you do not use Composio, install the curated set instead:
+Installing all 944 means the agent sees 944 skill descriptions at startup. If you do not use Composio, install the curated set instead:
 
 ```bash
-scripts/install.sh --core          # the 110 curated skills (+ shared/) only
+scripts/install.sh --core          # the 112 curated skills (+ shared/) only
 ```
 
 ### Other ways to install
@@ -105,7 +105,7 @@ The agent reads only the `name` and `description` of every installed skill up fr
 
 ---
 
-## The 110 curated skills
+## The 112 curated skills
 
 ### Documents and files (Anthropic)
 
@@ -116,7 +116,7 @@ The agent reads only the `name` and `description` of every installed skill up fr
 | [`pptx`](../skills/pptx) | Build and edit PowerPoint decks, layouts, notes and templates. |
 | [`xlsx`](../skills/xlsx) | Create and edit spreadsheets with formulas, formatting and analysis. |
 
-> These four are the official **Apache 2.0** document skills from [Anthropic](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills), with their original per-skill licenses and upstream notices preserved. See [Licensing](#licensing-and-attribution).
+> These four are the official **Apache 2.0** document skills from [Anthropic](https://github.com/anthropics/skills/tree/c82f95bc9d46711213adb11f692bcd915f559ce0/skills), with their original per-skill licenses and upstream notices preserved. See [Licensing](#licensing-and-attribution).
 
 ### Design, UI and UX
 
@@ -200,6 +200,8 @@ Scanning and inspecting need a Chrome the agent can drive and a live URL to test
 | [`apple-design`](../skills/apple-design) | Apple's fluid-interface principles for the web: response, interruptibility, springs, velocity handoff, momentum, materials, typography and the eight design principles. |
 | [`web-animation-design`](../skills/web-animation-design) | Easing, timing, springs, enter and exit transitions, performance and reduced motion for web UI animation. |
 | [`animate`](../skills/animate) | Turns a description into a motion-graphics video: scaffolds a Vite + React project with Framer Motion scenes that play in the browser. |
+| [`music-video`](../skills/music-video) | Generate a local code-drawn, lyric- and beat-synced music video with storyboard, pilot and chapter review. |
+| [`varg-music-video`](../skills/varg-music-video) | Direct a music video with AI footage, character consistency, lip-sync and beat-grid editing; requires approved provider and budget. |
 | [`ai-video-generation`](../skills/ai-video-generation) | Generate AI video clips through inference.sh; requires a separately authorized service account and CLI. |
 | [`watch`](../skills/watch) | Analyze authorized video files and URLs using timestamped frames and optional transcription. |
 | [`remotion`](../skills/remotion) | Programmatic video in React with Remotion: compositions, timing, audio, captions, charts, 3D and rendering. |
@@ -350,7 +352,7 @@ The 832 `*-automation` skills get `app-integration` automatically; every other s
 .
 ├── README.md
 ├── NOTICE.md                  Sources, licenses and attribution
-├── skills/                    943 folders: 942 skills + shared/
+├── skills/                    945 folders: 944 skills + shared/
 │   ├── <skill-name>/
 │   │   ├── SKILL.md           Required: name, description, instructions
 │   │   └── ...                Optional scripts, templates, references
@@ -385,7 +387,7 @@ To add a skill, create `skills/<name>/SKILL.md` (the `skill-creator` skill in th
 A skill is instructions plus, sometimes, scripts the agent will run. Treat installing one like installing a dependency.
 
 - **Review before you install**, especially skills that ship scripts: `mobile-release-check`, `artifacts-builder`, `docx`, `pdf`, `pptx`, `xlsx`, `mcp-builder`, `skill-creator`, `slack-gif-creator`, `ui-ux-pro-max`, `video-downloader`, `webapp-testing`, `tg-widgets`, `tg-rich-messages`, `tg-bot-ops`, `remotion`, and the production web app pattern skills that ship scripts (`persian-rtl-app-polish`, `exact-money-splitting`, `api-contract-test-harness`, `telegram-bot-on-workers-testing`, `llm-output-contracts`, `browser-look-matrix-qa`, `qa-report-to-deploy`, `open-licence-icon-sourcing`).
-- **Prefer a small install.** `--core` or named skills expose far less than all 942.
+- **Prefer a small install.** `--core` or named skills expose far less than all 944.
 - **Integration skills touch real accounts** through a third-party gateway. Only connect services you intend to automate, and use the narrowest permissions the service offers.
 - **Content comes from third parties** (see below) and is bundled as found. It was not security-reviewed here.
 - Pin to a commit if you rely on this repository, since skills can change on `main`.
@@ -399,7 +401,7 @@ This repository is a **collection**. It does not relicense anything: each skill 
 | Group | Source | License |
 |---|---|---|
 | `artifacts-builder`, `brand-guidelines`, `canvas-design`, `frontend-design`, `internal-comms`, `mcp-builder`, `skill-creator`, `slack-gif-creator`, `theme-factory`, `webapp-testing` | Anthropic example skills | Apache-2.0 (license file in each folder) |
-| `docx`, `pdf`, `pptx`, `xlsx` | [Anthropic official document skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills) | Apache License 2.0 (`LICENSE.txt` in each folder). See [upstream third-party notices](ANTHROPIC-THIRD-PARTY-NOTICES.md). |
+| `docx`, `pdf`, `pptx`, `xlsx` | [Anthropic official document skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711213adb11f692bcd915f559ce0/skills) | Apache License 2.0 (`LICENSE.txt` in each folder). See [upstream third-party notices](ANTHROPIC-THIRD-PARTY-NOTICES.md). |
 | `web-design-guidelines`, `react-best-practices`, `composition-patterns`, `react-native-skills` | Vercel (`vercel-labs/agent-skills`) | MIT |
 | `ui-ux-pro-max` | `nextlevelbuilder/ui-ux-pro-max-skill` | MIT |
 | `bencium-controlled-ux-designer`, `bencium-innovative-ux-designer` | `bencium/bencium-claude-code-design-skill` | MIT |
@@ -427,7 +429,7 @@ MIT and Apache-2.0 both require keeping the copyright and license notices. The u
 
 ## Provenance
 
-- **Base collection:** the contents of the `skills/` directory of [Ahouei/Telegram-Music-App](https://github.com/Ahouei/Telegram-Music-App) (commit "Skills Added"), which is a copy of Composio's Awesome Claude Skills. Container folders were flattened: the four document skills moved out of `document-skills/` and the 832 integration skills out of `composio-skills/`. The blank `template-skill` was left out. The four document skills were later replaced in full with the official Apache-2.0 versions at Anthropic revision [`c82f95bc9d46`](https://github.com/anthropics/skills/commit/c82f95bc9d46711013adb11f692bcd915f559ce0).
+- **Base collection:** the contents of the `skills/` directory of [Ahouei/Telegram-Music-App](https://github.com/Ahouei/Telegram-Music-App) (commit "Skills Added"), which is a copy of Composio's Awesome Claude Skills. Container folders were flattened: the four document skills moved out of `document-skills/` and the 832 integration skills out of `composio-skills/`. The blank `template-skill` was left out. The four document skills were later replaced in full with the official Apache-2.0 versions at Anthropic revision [`c82f95bc9d46`](https://github.com/anthropics/skills/commit/c82f95bc9d46711213adb11f692bcd915f559ce0).
 - **UI/UX additions:** the skills named in Snyk's article [Top Claude skills for UI/UX engineers](https://snyk.io/articles/top-claude-skills-ui-ux-engineers/), each fetched from the repository the article links to.
 - **Skills used in the TriPlan project (December 2026):** the skills used while building TriPlan that were not here yet, copied from the owner's Claude skill set. Third-party ones were matched to their upstream repository and keep its license file.
 - **Production web app patterns (December 2026):** 13 skills written with `skill-creator` from what was learned building TriPlan, grounded in its code. Project names, people, keys and hosts were left out.

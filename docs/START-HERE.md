@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Profile guide](PROFILES.md) · [Persian guide](START-HERE.fa.md)
 
-## 1. Download the collection, not 942 active skills
+## 1. Download the collection, not 944 active skills
 
 Clone or download the repository. The catalog is for discovery; installation copies only what you choose. Bash is required for the installer; Python 3 (standard library only) runs the catalog, profiles and validator. Individual skills may require other tools, accounts or permissions. Check their `SKILL.md` and source files.
 
