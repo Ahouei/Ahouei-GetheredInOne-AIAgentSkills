@@ -3,7 +3,7 @@
 **A practical library of reusable AI-agent workflows.** Find, review, and install a small set of skills for the work in front of you, rather than loading an entire directory blindly.
 
 <!-- collection-stats:start -->
-| **942 skills** | **110 curated** | **832 integrations** | **11 workflow profiles** |
+| **944 skills** | **112 curated** | **832 integrations** | **11 workflow profiles** |
 |---:|---:|---:|---:|
 | 17 categories | Engineering · Design · AI | Composio/Rube-powered | Pick a focused bundle |
 <!-- collection-stats:end -->
@@ -13,6 +13,7 @@
 <a id="the-80-curated-skills"></a>
 <a id="the-108-curated-skills"></a>
 <a id="the-110-curated-skills"></a>
+<a id="the-112-curated-skills"></a>
 
 ## Choose the right skills
 
@@ -81,7 +82,7 @@ Skills remain at their original `skills/<name>/SKILL.md` paths. Categories and p
 - **[Maintenance](docs/MAINTENANCE.md)** – import, license verification, validation, releases and dependency review.
 - **[Licensing](docs/LICENSING.md)** and [NOTICE](NOTICE.md) – per-source terms and limits; no blanket license is asserted.
 - **[Security](SECURITY.md)**, **[Contributing](CONTRIBUTING.md)** and [changelog](CHANGELOG.md).
-- **[Video workflow and provenance](docs/VIDEO-STUDIO.md)** – two new skills, setup boundaries and video workflow.
+- **[Video workflow and provenance](docs/VIDEO-STUDIO.md)** – AI and code-drawn music video skills, setup boundaries, and source-only alternatives.
 - **[Skills Directory curation review](docs/SKILLS-DIRECTORY-2026-12-22.md)** – pinned sources and tests for the 28 added skills.
 
 <a id="licensing-and-attribution"></a>

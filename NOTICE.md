@@ -64,3 +64,13 @@ Composio, Rube and the connected services have their own terms of service and pr
 | `ai-video-generation` | [inference-sh/skills@ad7935d](https://github.com/inference-sh/skills/tree/ad7935d9a1972c81b87fa00deb27869b0524e371/tools/video/ai-video-generation) | Explicit MIT declaration and MIT text link from upstream README; retained in UPSTREAM-LICENSE.md. No standalone license file or named copyright notice was present; no notice fabricated. |
 
 Both SKILL.md files contain marked local approval/privacy notes; watch key handling is adapted to avoid secrets in chat. All bundled script files are unchanged. See [video workflow review](docs/VIDEO-STUDIO.md).
+
+## Music video workflow additions (December 23, 2026)
+
+| Skill / source | Pinned upstream | License and provenance |
+|---|---|---|
+| `music-video` | [sagearbor/claude-music-video-skill@c764e18](https://github.com/sagearbor/claude-music-video-skill/tree/c764e18b8927dca5ea219fa42b78194fde28214f) | MIT, copyright Sage Arbor. Original LICENSE preserved. Includes the original reference examples, scripts, tests and template; excludes upstream .gitignore. |
+| `varg-music-video` | [vargHQ/skills@4810922](https://github.com/vargHQ/skills/tree/4810922f26e289cba917f0a1e5c1bb1d8e21548e/varg-music-video) | MIT, copyright vargai Inc. Original root LICENSE preserved. Sibling Varg skills, MCP connection configuration and hooks are not copied. |
+| `music_vid_gen` (reference only) | [matthewmiglio/music_vid_gen@e650ea0](https://github.com/matthewmiglio/music_vid_gen/tree/e650ea0993682814c79a91361ec2f4b8dd043bbe) | No license or permission statement identified at pinned revision. Source link only; not bundled, indexed as a skill or installed. |
+
+Local safety notes specify approvals, privacy, dependency and publishing controls. Sage instructions are adapted for project-local paths and to avoid moving source assets, private session logs and implicit collection edits; Varg's links to unbundled siblings now point to the source repository. Bundled scripts and templates are unchanged. See [video workflow review](docs/VIDEO-STUDIO.md).
