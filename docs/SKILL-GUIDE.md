@@ -196,7 +196,7 @@ Scanning and inspecting need a Chrome the agent can drive and a live URL to test
 | Skill | What it does |
 |---|---|
 | [`premium-web-design`](../skills/premium-web-design) | Awwwards-level sites: a named structural concept per site, typography as identity, deep reference research, verified 3D, scroll choreography, and a blacklist of AI-template tells. |
-| [`emil-design-eng`](../skills/emil-design-eng) | Design engineering in the spirit of Emil Kowalski: when to animate, custom easing, springs, press feedback, clip-path tricks, gesture physics and performance rules. |
+| [`emil-design-eng`](../skills/emil-design-eng) | Emil Kowalski's design-engineering skill: when to animate, custom easing, springs, press feedback, clip-path tricks, gesture physics and performance rules. |
 | [`apple-design`](../skills/apple-design) | Apple's fluid-interface principles for the web: response, interruptibility, springs, velocity handoff, momentum, materials, typography and the eight design principles. |
 | [`web-animation-design`](../skills/web-animation-design) | Easing, timing, springs, enter and exit transitions, performance and reduced motion for web UI animation. |
 | [`animate`](../skills/animate) | Turns a description into a motion-graphics video: scaffolds a Vite + React project with Framer Motion scenes that play in the browser. |
@@ -413,7 +413,9 @@ This repository is a **collection**. It does not relicense anything: each skill 
 | `animate` | OneWave AI (`onewave-ai/claude-skills`) | MIT (license file in the folder) |
 | `web-animation-design` | Vercel (`vercel-labs/open-agents`) | MIT (license file in the folder) |
 | `remotion` | Remotion (`remotion-dev/skills`) | MIT, as declared in the skill's own frontmatter |
-| `premium-web-design`, `emil-design-eng`, `apple-design`, `app-ui-ux-patterns`, `admin-panel-design`, `qa-verification-discipline`, `cloudflare-api`, `cloudflare-worker-ship-loop`, `multi-model-ai-gateway`, `persian-rtl-app-polish`, `exact-money-splitting`, `versioned-state-sync`, `api-contract-test-harness`, `safe-uploads-on-workers`, `soft-delete-and-purge`, `role-scoped-access-and-audit`, `telegram-bot-on-workers-testing`, `llm-output-contracts`, `demo-scenario-through-own-api`, `browser-look-matrix-qa`, `qa-report-to-deploy`, `open-licence-icon-sourcing` | Ahouei's own skills | Published by the owner. No license file; ask before reusing outside this collection. |
+| `emil-design-eng`, `apple-design` | Emil Kowalski (`emilkowalski/skills`) | MIT (license file in each folder) |
+| `premium-web-design` | Published in `davila7/claude-code-templates` | MIT according to public listings; review before reusing |
+| `app-ui-ux-patterns`, `admin-panel-design`, `qa-verification-discipline`, `cloudflare-api`, `cloudflare-worker-ship-loop`, `multi-model-ai-gateway`, `persian-rtl-app-polish`, `exact-money-splitting`, `versioned-state-sync`, `api-contract-test-harness`, `safe-uploads-on-workers`, `soft-delete-and-purge`, `role-scoped-access-and-audit`, `telegram-bot-on-workers-testing`, `llm-output-contracts`, `demo-scenario-through-own-api`, `browser-look-matrix-qa`, `qa-report-to-deploy`, `open-licence-icon-sourcing` | Ahouei's own skills | Published by the owner. No license file; ask before reusing outside this collection. |
 | `cloudflare-one`, `workers-best-practices`, `web-perf` | Cloudflare (`cloudflare/skills`) | Apache-2.0 (license in each folder) |
 | `gh-fix-ci`, `gh-address-comments` | OpenAI (`openai/skills`) | Apache-2.0 (license in each folder) |
 | `screencast` | Mads Thines (`mthines/agent-skills`) | MIT (license in folder) |
