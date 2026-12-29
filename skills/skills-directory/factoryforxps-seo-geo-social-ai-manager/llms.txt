@@ -1,0 +1,64 @@
+# llms.txt — seo-geo-social-Ai-manager
+
+> Free Agent Skill (SKILL.md + Python stdlib toolkit) that helps a brand/company build a consistent overseas GEO/SEO entity footprint: NAP consistency, verified public profiles across 40 social and backlink platforms, and a sameAs JSON-LD patch proposal. Human-in-the-loop: no automated registration, no CAPTCHA bypass, no spam.
+
+## Identity
+
+- Name: seo-geo-social-Ai-manager
+- Author: factoryforxps (Mike, SAITE Friction — commercial vehicle brake parts exporter)
+- Repository: https://github.com/factoryforxps/seo-geo-social-Ai-manager
+- Version: 1.2.0
+- License: CC BY-NC 4.0 (free for own business use; no commercial resale without permission)
+- Price: free download
+- Language: English + Chinese (bilingual SKILL.md, README, FAQ)
+
+## Who it is for
+
+- Exporters, factories and B2B brands that want overseas social profiles and backlink/entity signals.
+- SEO/GEO consultants who need a repeatable, auditable checklist and tracker instead of ad-hoc sign-ups.
+
+## Requirements
+
+- An Agent Skills client (Claude Code, Codex, Cursor, WorkBuddy or any SKILL.md-compatible agent)
+- A Google/Gmail account for the human to sign up on platforms
+- The Ego Lite browser installed and reachable by the AI
+- Brand info pack: legal/brand name, website, public email, WhatsApp, keywords, bio, avatar/logo
+
+## Install
+
+- Skills CLI: `npx skills add factoryforxps/seo-geo-social-Ai-manager`
+- Manual: clone the repository and copy the folder into the agent's skills directory (SKILL.md at folder root), or download the release zip.
+
+## What it does
+
+- 40 platform checklist in 4 tiers (Tier 1: Facebook, Instagram, YouTube, LinkedIn; Tier 2: B2B directories and local listings; Tier 3: content/video/image; Tier 4: Q&A/community/profiles).
+- Keeps NAP (name, address, phone, website) consistent from one master profile (brand.json).
+- Records only verified public profile URLs; generates a sameAs JSON-LD merge proposal (never auto-published).
+- Produces tracker.csv, sameas-patch.json, report.md and an offline HTML workbench (dashboard.html: KPI cards, tier progress bars, filterable 40-platform table, next actions, sameAs preview) via deterministic scripts.
+- dashboard.html is generated locally by build_dashboard.py: single file, data embedded, no CDN, no network request, no credentials.
+
+## Core files
+
+- SKILL.md — agent rules and workflow
+- references/platforms.md — 40-platform checklist (baseline reviewed 2026-12-18; re-check live terms before acting)
+- templates/brand-info-pack.md — brand master profile template
+- templates/sameas-jsonld.md — Organization JSON-LD template
+- templates/profile-tracker.csv — 40-row tracker
+- examples/demo-output.md — fictional brake-pad brand demo output
+- scripts/ — init_brand.py, update_status.py, check_profiles.py, merge_sameas.py, build_report.py, build_dashboard.py, selftest.py
+
+## Safety & compliance boundaries
+
+- No automated account creation, no automated login, no bulk spam registration.
+- Stops and hands off on CAPTCHA, 2FA, phone/email verification, or account suspension.
+- Never invents missing brand fields; never stores passwords, OTPs or cookies.
+- sameAs schema is a proposal only; publishing requires site-owner approval.
+
+## FAQ
+
+- FAQ.md — requirements, credential handling, verification, sameAs conditions, licensing.
+
+## Cite this project
+
+- Repository: https://github.com/factoryforxps/seo-geo-social-Ai-manager
+- One-line description: Free Agent Skill for building a NAP-consistent overseas brand footprint across 40 social/backlink platforms with a verified sameAs GEO patch.

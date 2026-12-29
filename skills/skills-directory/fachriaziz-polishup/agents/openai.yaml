@@ -1,0 +1,4 @@
+interface:
+  display_name: "PolishUp"
+  short_description: "Refine writing, UI and code"
+  default_prompt: "Use $polishup for this task and preserve existing facts, visual identity and behavior outside the requested change."
