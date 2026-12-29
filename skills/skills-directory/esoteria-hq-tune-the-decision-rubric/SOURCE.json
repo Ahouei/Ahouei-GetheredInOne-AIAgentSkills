@@ -1,0 +1,22 @@
+{
+  "name": "tune-the-decision-rubric",
+  "exact_copy": true,
+  "sources": [
+    {
+      "origin": "template",
+      "template": "event-request-desk",
+      "skill": "Tune the decision rubric",
+      "category": "Operations",
+      "exact_copy": true,
+      "appearances": [
+        "event-request-desk"
+      ],
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "64069fb0afa00a3c44e126dd0adf0691196cf029e41d6a5618cbb1d9448a8dcf"
+      }
+    }
+  ]
+}

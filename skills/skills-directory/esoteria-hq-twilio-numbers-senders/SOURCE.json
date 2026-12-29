@@ -1,0 +1,24 @@
+{
+  "name": "twilio-numbers-senders",
+  "sources": [
+    {
+      "origin": "plugin",
+      "plugin": "9105-twilio-developer-kit",
+      "skill": "twilio-numbers-senders",
+      "folder": "9105-twilio-developer-kit/skills/twilio-numbers-senders/",
+      "upstream": "https://github.com/twilio/ai/tree/d7b0f231468cd9a6a0bab9ebcde8c1a5c9220bba/skills/twilio/twilio-numbers-senders",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/icon-large.png",
+        "assets/icon-small.png"
+      ],
+      "sha256": {
+        "SKILL.md": "de7b4c12d3e686509a0e21d3567dd5afe7d72e5ee6803b96632407859ad7b1de",
+        "agents/openai.yaml": "40b795b7199304e2faa4c032d02424c7bce666d7028ee3d645753224110a15b0",
+        "assets/icon-large.png": "0ba822e011727cfc40dfc7207e5d99fed81c78a7ff8a4389d128352714390839",
+        "assets/icon-small.png": "400e3f49b6c125888f25a05c414d6d2a83ab3a14cbf0ec1784211d18350b99ba"
+      }
+    }
+  ]
+}

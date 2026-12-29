@@ -1,0 +1,22 @@
+{
+  "name": "ui-copy-pass",
+  "exact_copy": true,
+  "sources": [
+    {
+      "origin": "template",
+      "template": "critiquito",
+      "skill": "UI copy pass",
+      "category": "Design",
+      "exact_copy": true,
+      "appearances": [
+        "critiquito"
+      ],
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "c35d04d76bacea3d18c18d5f6553b0a7c2f95d87a1ce65ff24b72eb530ae974f"
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "trip-transport",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "trip-transport",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "twilio-identity-verification-advisor",
+  "sources": [
+    {
+      "origin": "plugin",
+      "plugin": "9105-twilio-developer-kit",
+      "skill": "twilio-identity-verification-advisor",
+      "folder": "9105-twilio-developer-kit/skills/twilio-identity-verification-advisor/",
+      "upstream": "https://github.com/twilio/ai/tree/d7b0f231468cd9a6a0bab9ebcde8c1a5c9220bba/skills/twilio/twilio-identity-verification-advisor",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/icon-large.png",
+        "assets/icon-small.png"
+      ],
+      "sha256": {
+        "SKILL.md": "95f965612d00c3fee192a117c6cb42b221ed4cdb2e3f2e1c269ce7c8812435ba",
+        "agents/openai.yaml": "99f9a89721feb8f1568f28f4fab670c9001e9b47947eb1152745705b905b3a0c",
+        "assets/icon-large.png": "0ba822e011727cfc40dfc7207e5d99fed81c78a7ff8a4389d128352714390839",
+        "assets/icon-small.png": "400e3f49b6c125888f25a05c414d6d2a83ab3a14cbf0ec1784211d18350b99ba"
+      }
+    }
+  ]
+}

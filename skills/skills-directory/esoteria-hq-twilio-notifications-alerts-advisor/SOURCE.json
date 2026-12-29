@@ -1,0 +1,24 @@
+{
+  "name": "twilio-notifications-alerts-advisor",
+  "sources": [
+    {
+      "origin": "plugin",
+      "plugin": "9105-twilio-developer-kit",
+      "skill": "twilio-notifications-alerts-advisor",
+      "folder": "9105-twilio-developer-kit/skills/twilio-notifications-alerts-advisor/",
+      "upstream": "https://github.com/twilio/ai/tree/d7b0f231468cd9a6a0bab9ebcde8c1a5c9220bba/skills/twilio/twilio-notifications-alerts-advisor",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/icon-large.png",
+        "assets/icon-small.png"
+      ],
+      "sha256": {
+        "SKILL.md": "8018f66e1123aecdcf2d9b8d627438f1c8b597303f5802c73f7f658fb840310b",
+        "agents/openai.yaml": "af729ec9a1c8402d5ce6ce53c99c17256f271242f9ff1b67755718cadf7018d0",
+        "assets/icon-large.png": "0ba822e011727cfc40dfc7207e5d99fed81c78a7ff8a4389d128352714390839",
+        "assets/icon-small.png": "400e3f49b6c125888f25a05c414d6d2a83ab3a14cbf0ec1784211d18350b99ba"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "twilio-email-deliverability-advisor",
+  "sources": [
+    {
+      "origin": "plugin",
+      "plugin": "9105-twilio-developer-kit",
+      "skill": "twilio-email-deliverability-advisor",
+      "folder": "9105-twilio-developer-kit/skills/twilio-email-deliverability-advisor/",
+      "upstream": "https://github.com/twilio/ai/tree/d7b0f231468cd9a6a0bab9ebcde8c1a5c9220bba/skills/twilio/twilio-email-deliverability-advisor",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/icon-large.png",
+        "assets/icon-small.png"
+      ],
+      "sha256": {
+        "SKILL.md": "c8b60959bc923071f5bb321fe53294ce2e49de0401cd52003ffb067914b15ec9",
+        "agents/openai.yaml": "4eee63b5d76488199325c5e0304c3e6a707f7409aa64c9d9aa18612bf625f995",
+        "assets/icon-large.png": "0ba822e011727cfc40dfc7207e5d99fed81c78a7ff8a4389d128352714390839",
+        "assets/icon-small.png": "400e3f49b6c125888f25a05c414d6d2a83ab3a14cbf0ec1784211d18350b99ba"
+      }
+    }
+  ]
+}

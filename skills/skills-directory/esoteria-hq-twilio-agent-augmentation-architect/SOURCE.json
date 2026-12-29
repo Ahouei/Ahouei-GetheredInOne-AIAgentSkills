@@ -1,0 +1,24 @@
+{
+  "name": "twilio-agent-augmentation-architect",
+  "sources": [
+    {
+      "origin": "plugin",
+      "plugin": "9105-twilio-developer-kit",
+      "skill": "twilio-agent-augmentation-architect",
+      "folder": "9105-twilio-developer-kit/skills/twilio-agent-augmentation-architect/",
+      "upstream": "https://github.com/twilio/ai/tree/d7b0f231468cd9a6a0bab9ebcde8c1a5c9220bba/skills/twilio/twilio-agent-augmentation-architect",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/icon-large.png",
+        "assets/icon-small.png"
+      ],
+      "sha256": {
+        "SKILL.md": "aed5b8668af93b3e4a68a87fd6cc5f3c7212f9bec66e68599eb53a921ac26d56",
+        "agents/openai.yaml": "e44a7007a9e9f19f76bba4e9d3051f451f3252c89827dc4adf85804009035758",
+        "assets/icon-large.png": "0ba822e011727cfc40dfc7207e5d99fed81c78a7ff8a4389d128352714390839",
+        "assets/icon-small.png": "400e3f49b6c125888f25a05c414d6d2a83ab3a14cbf0ec1784211d18350b99ba"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "twilio-messaging-channel-advisor",
+  "sources": [
+    {
+      "origin": "plugin",
+      "plugin": "9105-twilio-developer-kit",
+      "skill": "twilio-messaging-channel-advisor",
+      "folder": "9105-twilio-developer-kit/skills/twilio-messaging-channel-advisor/",
+      "upstream": "https://github.com/twilio/ai/tree/d7b0f231468cd9a6a0bab9ebcde8c1a5c9220bba/skills/twilio/twilio-messaging-channel-advisor",
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/icon-large.png",
+        "assets/icon-small.png"
+      ],
+      "sha256": {
+        "SKILL.md": "c7854ff6b7441ca562d91092e1da49c9c944050d6f6095d53c3ada1c2712892b",
+        "agents/openai.yaml": "3686f8b41b945c32da45030c6ee4bdc5689fdbb5575aa3b334d6bb4ba2179e0c",
+        "assets/icon-large.png": "0ba822e011727cfc40dfc7207e5d99fed81c78a7ff8a4389d128352714390839",
+        "assets/icon-small.png": "400e3f49b6c125888f25a05c414d6d2a83ab3a14cbf0ec1784211d18350b99ba"
+      }
+    }
+  ]
+}

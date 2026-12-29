@@ -1,0 +1,22 @@
+{
+  "name": "update-one-slide",
+  "exact_copy": true,
+  "sources": [
+    {
+      "origin": "template",
+      "template": "echo",
+      "skill": "Update one slide",
+      "category": "Sales",
+      "exact_copy": true,
+      "appearances": [
+        "echo"
+      ],
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "9c78c8194f9c473b07af3a8c38caabfadde2499923b7c23808a962293ffdfbe2"
+      }
+    }
+  ]
+}

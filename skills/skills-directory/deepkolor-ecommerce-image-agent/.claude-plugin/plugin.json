@@ -1,0 +1,12 @@
+{
+  "name": "ecommerce-image-agent",
+  "version": "1.0.0-lite",
+  "description": "Create visual concepts, ready-to-generate prompts, and AI images for ecommerce and conversion-focused product visuals: hero images, lifestyle scenes, flat lays, listing galleries, product-detail pages",
+  "author": {
+    "name": "DeepKolor",
+    "url": "https://deepkolor.ai"
+  },
+  "homepage": "https://deepkolor.ai?skill=ecommerce-image-agent",
+  "license": "MIT",
+  "skills": "./"
+}

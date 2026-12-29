@@ -1,0 +1,12 @@
+{
+  "name": "unblock-research",
+  "sources": [
+    {
+      "origin": "built-in",
+      "skill": "unblock-research (served by the platform)",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}

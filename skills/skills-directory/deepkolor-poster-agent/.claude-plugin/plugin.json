@@ -1,0 +1,12 @@
+{
+  "name": "poster-agent",
+  "version": "1.0.0-lite",
+  "description": "Create or restyle non-product posters and cover artwork for films, books, albums, exhibitions, conferences, community events, editorial stories, and cultural campaigns. Use when the deliverable is a s",
+  "author": {
+    "name": "DeepKolor",
+    "url": "https://deepkolor.ai"
+  },
+  "homepage": "https://deepkolor.ai?skill=poster-agent",
+  "license": "MIT",
+  "skills": "./"
+}
