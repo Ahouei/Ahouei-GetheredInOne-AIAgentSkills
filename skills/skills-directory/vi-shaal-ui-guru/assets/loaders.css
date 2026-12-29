@@ -1,0 +1,272 @@
+/* ==========================================================================
+   UI Guru loaders.css
+   Loaders and progress: spinner ring, dots, live pulse, thinking state, busy buttons,
+   determinate and indeterminate bars, progress ring, segmented steps, top route bar,
+   scroll progress, image blur-up. Pairs with progress.js (controllers) and skeleton.css.
+   Rules: references/placeholders.md section 3b. Preview: loaders.html.
+
+   Choosing one:
+   - Content is coming and you know its shape  -> skeleton (skeleton.css)
+   - An action is running inside a control     -> busy button (.ld-ring in the button)
+   - You know how far along it is              -> .progress / .progress-ring with a value
+   - You don't, and it takes over ~1s          -> .progress without a value (indeterminate)
+   - A route or page is changing               -> .topbar (progress.js createTopBar)
+   - A live process (deploying, recording)     -> .ld-live
+   - An AI answer is being written             -> .ld-thinking
+   Never a full-page spinner, never "Loading..." on its own.
+   ========================================================================== */
+
+@property --ld-value {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  --ld-track: color-mix(in oklch, var(--ink, #111) 9%, transparent);
+  --ld-fill: var(--accent, currentColor);
+  --ld-speed: 900ms;
+}
+
+/* ---------- Spinner ring: a tapered arc that turns ----------
+   <span class="ld-ring" aria-hidden="true"></span>   size follows font-size (1em) */
+.ld-ring {
+  --ld-stroke: max(2px, 0.13em);
+  display: inline-block;
+  inline-size: 1em;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  background: conic-gradient(from 0turn, #0000 10%, currentColor 95%, #0000 0);
+  -webkit-mask: radial-gradient(closest-side, #0000 calc(100% - var(--ld-stroke) - 0.5px), #000 calc(100% - var(--ld-stroke)));
+          mask: radial-gradient(closest-side, #0000 calc(100% - var(--ld-stroke) - 0.5px), #000 calc(100% - var(--ld-stroke)));
+  animation: ld-turn var(--ld-speed) linear infinite;
+}
+@keyframes ld-turn { to { rotate: 1turn; } }
+
+/* ---------- Dots: three beats, for inline waits and chat replies ----------
+   <span class="ld-dots" aria-hidden="true"><i></i><i></i><i></i></span> */
+.ld-dots { display: inline-flex; gap: 0.28em; align-items: center; block-size: 1em; }
+.ld-dots > i {
+  inline-size: 0.32em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.25;
+  animation: ld-beat 1.2s var(--ease-in-out, ease-in-out) calc(var(--beat, 0) * 150ms) infinite;
+}
+.ld-dots > i + i { --beat: 1; }
+.ld-dots > i + i + i { --beat: 2; }
+@keyframes ld-beat {
+  0%, 60%, 100% { opacity: 0.25; translate: 0 0; }
+  30% { opacity: 1; translate: 0 -0.18em; }
+}
+
+/* ---------- Thinking: an AI reply is being written ----------
+   <p class="ld-thinking" role="status"><span class="ld-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+     <span>Reading 3 files</span></p>
+   Say what is happening ("Searching docs", "Writing the summary"), never "Thinking..." forever. */
+.ld-thinking { display: inline-flex; align-items: center; gap: 0.6em; color: var(--ink-2, currentColor); }
+.ld-thinking > span:last-child { animation: ld-breathe 2s var(--ease-in-out, ease-in-out) infinite; }
+@keyframes ld-breathe { 50% { opacity: 0.55; } }
+
+/* ---------- Live pulse: something is running right now ----------
+   <span class="ld-live" style="--ld-fill: var(--positive)"></span> Deploying */
+.ld-live {
+  position: relative;
+  display: inline-block;
+  inline-size: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ld-fill);
+  vertical-align: middle;
+}
+.ld-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid var(--ld-fill);
+  animation: ld-ripple 1.8s var(--ease-out, ease-out) infinite;
+}
+@keyframes ld-ripple {
+  from { scale: 1; opacity: 0.8; }
+  to { scale: 2.6; opacity: 0; }
+}
+
+/* ---------- Busy button: the spinner takes the icon's place, the width never changes ----------
+   <button class="btn" aria-busy="true"><span class="ld-ring" aria-hidden="true"></span>Saving</button>
+   Put the ring where the leading icon sits; when there is no icon, swap the label for a
+   present-tense verb of similar length ("Save" -> "Saving"). */
+.btn > .ld-ring { display: none; }
+.btn[aria-busy="true"] > .ld-ring { display: inline-block; }
+.btn[aria-busy="true"] > .btn-icon { display: none; }
+.btn[aria-busy="true"] { pointer-events: none; }
+
+/* ---------- Progress bar ----------
+   Determinate:   <div class="progress" role="progressbar" aria-label="Uploading report.pdf"
+                       aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" style="--ld-value: 40"></div>
+   Indeterminate: the same without aria-valuenow (and without --ld-value).
+   setProgress(el, 40) in progress.js keeps the ARIA and the custom property in step. */
+.progress {
+  position: relative;
+  block-size: var(--progress-h, 4px);
+  border-radius: var(--r-pill, 999px);
+  background: var(--ld-track);
+  overflow: hidden;
+}
+.progress::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ld-fill);
+  transform-origin: left;
+  transform: scaleX(calc(var(--ld-value) / 100));
+  transition: transform 400ms var(--ease-out, ease-out);
+}
+/* Unknown length: a segment that stretches on its way across, then contracts */
+.progress:not([aria-valuenow])::before {
+  inset: 0 auto 0 0;
+  inline-size: 100%;
+  transform: none;
+  transition: none;
+  animation: ld-travel 1.5s var(--ease-in-out, ease-in-out) infinite;
+}
+@keyframes ld-travel {
+  0%   { translate: -100% 0; scale: 0.15 1; }
+  50%  { scale: 0.55 1; }
+  100% { translate: 100% 0; scale: 0.15 1; }
+}
+.progress[data-state="error"] { --ld-fill: var(--negative, #c33); }
+.progress[data-state="done"] { --ld-fill: var(--positive, #2a7); }
+
+/* ---------- Progress ring: a value in a small space (uploads, quotas, steps) ----------
+   <div class="progress-ring" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"
+        style="--ld-value: 72"><span>72%</span></div> */
+.progress-ring {
+  --ring-size: 56px;
+  --ring-stroke: 4px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--ring-size);
+  aspect-ratio: 1;
+  font: 500 0.75rem / 1 var(--font-text, inherit);
+  font-variant-numeric: tabular-nums;
+  transition: --ld-value 500ms var(--ease-out, ease-out);
+}
+.progress-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--ld-fill) calc(var(--ld-value) * 1%), var(--ld-track) 0);
+  -webkit-mask: radial-gradient(closest-side, #0000 calc(100% - var(--ring-stroke) - 0.5px), #000 calc(100% - var(--ring-stroke)));
+          mask: radial-gradient(closest-side, #0000 calc(100% - var(--ring-stroke) - 0.5px), #000 calc(100% - var(--ring-stroke)));
+}
+
+/* ---------- Segmented steps: onboarding, stories, multi-step forms ----------
+   <ol class="progress-steps" aria-label="Step 2 of 4">
+     <li data-state="done"></li><li data-state="current"></li><li></li><li></li></ol>
+   Add .is-timed to the list for stories: the current segment fills over --seg-duration. */
+.progress-steps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+.progress-steps > li {
+  position: relative;
+  block-size: 3px;
+  border-radius: var(--r-pill, 999px);
+  background: var(--ld-track);
+  overflow: hidden;
+}
+.progress-steps > li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ld-fill);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 300ms var(--ease-out, ease-out);
+}
+.progress-steps > li[data-state="done"]::before,
+.progress-steps:not(.is-timed) > li[data-state="current"]::before { transform: none; }
+.progress-steps.is-timed > li[data-state="current"]::before {
+  animation: ld-fill var(--seg-duration, 5s) linear forwards;
+}
+.progress-steps.is-paused > li::before { animation-play-state: paused; }
+@keyframes ld-fill { to { transform: none; } }
+
+/* ---------- Top route bar: page or route changes (createTopBar in progress.js) ----------
+   <div class="topbar" aria-hidden="true"></div>  once, as the first child of body */
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-tooltip, 700);
+  block-size: 2px;
+  background: var(--ld-fill);
+  transform-origin: left;
+  transform: scaleX(calc(var(--ld-value) / 100));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 300ms var(--ease-out, ease-out), opacity 250ms var(--ease-out, ease-out) 150ms;
+}
+.topbar.is-active { opacity: 1; transition-delay: 0s; }
+
+/* ---------- Scroll progress: long reads only (articles, docs, case studies) ----------
+   <div class="scroll-progress" aria-hidden="true"></div>
+   Pure CSS where scroll timelines exist; scrollProgress(el) in progress.js covers the rest. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-header, 200);
+  block-size: 2px;
+  background: var(--ld-fill);
+  transform-origin: left;
+  transform: scaleX(calc(var(--ld-value) / 100));
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    transform: scaleX(0);
+    animation: ld-read linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes ld-read { to { transform: scaleX(1); } }
+}
+
+/* ---------- Image blur-up: a tonal placeholder that clears when the image lands ----------
+   <figure class="img-load img-ph"><img src="..." alt="..." loading="lazy"></figure>
+   blurUp() in progress.js adds .is-loaded (cached images get it at once). */
+.img-load img {
+  opacity: 0;
+  filter: blur(14px);
+  scale: 1.03;
+  transition: opacity 500ms var(--ease-out, ease-out), filter 700ms var(--ease-out, ease-out), scale 900ms var(--ease-out, ease-out);
+}
+.img-load.is-loaded img { opacity: 1; filter: none; scale: 1; }
+:root:not(.js) .img-load img { opacity: 1; filter: none; scale: 1; } /* no JS: just show it */
+
+/* ---------- Reduced motion ----------
+   Loaders must keep showing that work is happening, so instead of freezing they fade in
+   place (no spin, no travel). The selectors outrank the global rule in motion.css. */
+@media (prefers-reduced-motion: reduce) {
+  :root .ld-ring, :root .spinner, :root .progress:not([aria-valuenow])::before {
+    animation: ld-steady 1.6s ease-in-out infinite !important;
+  }
+  :root .ld-ring { background: conic-gradient(currentColor 0 30%, #0000 0); }
+  :root .progress:not([aria-valuenow])::before { translate: none; scale: 1; opacity: 0.5; }
+  :root .ld-dots > i, :root .ld-live::after { animation: none !important; opacity: 0.6; }
+  .img-load img { filter: none; scale: 1; }
+}
+@keyframes ld-steady { 50% { opacity: 0.35; } }
+
+@media (forced-colors: active) {
+  .progress, .progress-steps > li { border: 1px solid CanvasText; }
+  .progress::before, .progress-steps > li::before, .topbar, .scroll-progress { background: Highlight; }
+}

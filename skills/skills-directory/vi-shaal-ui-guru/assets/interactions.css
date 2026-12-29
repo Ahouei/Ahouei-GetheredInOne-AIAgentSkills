@@ -1,0 +1,300 @@
+/* ==========================================================================
+   UI Guru interactions.css
+   In-place state changes: morph swaps, travelling indicators, growing rows, scroll fades,
+   rolling digits, undo toasts, ticks, agent thinking indicators, shimmer status labels and the
+   working composer outline. Pairs with interactions.js. Needs motion.css tokens.
+   Rules and when to use each: references/interaction-patterns.md
+   ========================================================================== */
+
+/* ---------- 0. Temperament (set once per product on <html data-temper="...">) ---------- */
+:root {
+  --swap-blur: 3px; --swap-scale: 0.6; --swap-shift: 0px;
+  --ix-spring: cubic-bezier(0.2, 0.85, 0.3, 1);     /* replaced by a linear() spring below */
+  --ix-time: 460ms;
+  --ix-fast: 140ms;
+}
+:root[data-temper="crisp"]   { --swap-blur: 0px; --swap-scale: 0.96; --swap-shift: 3px; --ix-time: 220ms; }
+:root[data-temper="quiet"]   { --swap-blur: 1.5px; --swap-scale: 0.98; --swap-shift: 2px; --ix-time: 340ms; --ix-spring: var(--ease-gentle); }
+:root[data-temper="playful"] { --swap-blur: 1px; --swap-scale: 0.4; --swap-shift: 6px; --ix-time: 640ms; }
+@supports (transition-timing-function: linear(0, 1)) {
+  /* curve shapes from motion.js springCSS(), played over --ix-time.
+     fluid: spring({duration: 0.4, bounce: 0.12}) */
+  :root { --ix-spring: linear(0, 0.031, 0.104, 0.199, 0.303, 0.406, 0.503, 0.591, 0.669, 0.736, 0.792, 0.839, 0.877, 0.908, 0.932, 0.951, 0.965, 0.976, 0.984, 0.990, 0.995, 0.998, 1, 1.001, 1); }
+  /* crisp stays on --ease-out (a bounce-0 spring has a long tail that reads as lag at UI sizes) */
+  :root[data-temper="crisp"] { --ix-spring: var(--ease-out); }
+  /* playful: spring({duration: 0.5, bounce: 0.3}) */
+  :root[data-temper="playful"] { --ix-spring: linear(0, 0.051, 0.170, 0.320, 0.475, 0.619, 0.742, 0.843, 0.919, 0.973, 1.01, 1.031, 1.041, 1.044, 1.041, 1.036, 1.029, 1.023, 1.016, 1.011, 1.006, 1.003, 1.001, 0.999, 1); }
+}
+
+/* ---------- 1. Morph swap: one container, content changes inside ---------- */
+.swap {
+  display: inline-grid;
+  place-items: center;
+  overflow: clip;
+  transition: width var(--ix-time) var(--ix-spring);
+}
+.swap > * { grid-area: 1 / 1; }
+.swap > .swap-out {
+  animation: swap-leave calc(var(--ix-time) * 0.6) var(--ease-exit) both;
+  pointer-events: none;
+}
+.swap > .swap-in { animation: swap-enter var(--ix-time) var(--ix-spring) both; }
+@keyframes swap-leave {
+  to { opacity: 0; filter: blur(var(--swap-blur)); transform: translateY(calc(var(--swap-shift) * -1)) scale(var(--swap-scale)); }
+}
+@keyframes swap-enter {
+  from { opacity: 0; filter: blur(var(--swap-blur)); transform: translateY(var(--swap-shift)) scale(var(--swap-scale)); }
+}
+
+/* ---------- 2. Shared indicator ---------- */
+.seg {
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+}
+.seg-pill {
+  position: absolute;
+  z-index: -1;
+  inset-block: var(--seg-inset, 3px);
+  inset-inline-start: 0;
+  width: var(--seg-w, 0px);
+  transform: translateX(var(--seg-x, 0px));
+  border-radius: inherit;
+  background: var(--seg-fill, var(--ground));
+  transition: transform var(--ix-time) var(--ix-spring), width var(--ix-time) var(--ix-spring);
+  pointer-events: none;
+}
+.seg-pill.is-line {
+  inset-block: auto 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--seg-fill, var(--ink));
+}
+.seg [aria-selected="true"], .seg [aria-checked="true"], .seg [aria-current="page"] {
+  transition: color var(--ix-fast) var(--ease-out);
+}
+
+/* ---------- 3. Rows that grow and shrink ---------- */
+.grow-row {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--row-time, 260ms) var(--ease-out);
+}
+.grow-row > * { min-height: 0; overflow: clip; }
+.grow-row > * > * { transition: opacity calc(var(--row-time, 260ms) * 0.65) var(--ease-out), transform var(--row-time, 260ms) var(--ease-out), filter var(--row-time, 260ms) var(--ease-out); }
+.grow-row[data-state="closed"] { grid-template-rows: 0fr; }
+.grow-row[data-state="closed"] > * > * { opacity: 0; transform: translateY(-40%); }
+.grow-row[data-state="leaving"] { grid-template-rows: 0fr; transition-timing-function: var(--ease-in-out); transition-delay: 90ms; }
+.grow-row[data-state="leaving"] > * > * { opacity: 0; transition-duration: 120ms; }
+.grow-row.is-fresh > * > * { animation: row-fresh 1.6s var(--ease-out) both; }
+@keyframes row-fresh { from { background-color: color-mix(in oklch, var(--accent) 14%, transparent); } }
+/* Agent-log flavour: the text sharpens after the space opens */
+.grow-row.is-sharpen[data-state="closed"] > * > * { filter: blur(5px); transform: translateY(4px); }
+.grow-row.is-sharpen > * > * { transition-duration: 300ms, 420ms, 420ms; transition-delay: 60ms, 60ms, 60ms; }
+
+/* ---------- 4. Scroll fade inside panels ---------- */
+.scroll-fade {
+  --fade-size: 32px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  mask-image: linear-gradient(to bottom,
+    rgb(0 0 0 / calc(1 - var(--fade-top, 0))) 0,
+    #000 var(--fade-size),
+    #000 calc(100% - var(--fade-size)),
+    rgb(0 0 0 / calc(1 - var(--fade-bottom, 0))) 100%);
+}
+
+/* ---------- 5. Rolling digits ---------- */
+.digits {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  overflow: clip;
+}
+.digits > .d { display: inline-block; height: 1em; overflow: clip; }
+.digits > .d > span {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--n, 0) * -1em));
+  transition: transform var(--ix-time) var(--ix-spring);
+  transition-delay: var(--d-delay, 0ms);
+}
+.digits > .d > span > i { font-style: normal; height: 1em; display: block; text-align: center; }
+
+/* ---------- 6. Undo toast with a countdown ---------- */
+.undo {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-4);
+  border-radius: var(--r-md, 12px);
+  background: var(--ink);
+  color: var(--ground);
+  font-size: var(--t-ui);
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.35);
+  position: relative;
+  overflow: clip;
+  animation: undo-in 320ms var(--ix-spring) both;
+}
+.undo::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.45;
+  transform-origin: left;
+  animation: undo-clock var(--undo-time, 5s) linear forwards;
+}
+.undo:hover::after, .undo:focus-within::after { animation-play-state: paused; }
+.undo.is-leaving { animation: undo-out 180ms var(--ease-exit) forwards; }
+.undo button { min-height: 36px; padding: 0 var(--s-3); border-radius: calc(var(--r-md, 12px) - 4px); color: inherit; font-weight: 600; }
+@media (hover: hover) and (pointer: fine) {
+  .undo button:hover { background: color-mix(in oklch, currentColor 14%, transparent); }
+}
+@keyframes undo-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } }
+@keyframes undo-out { to { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes undo-clock { to { transform: scaleX(0); } }
+
+/* ---------- 7. Drawn tick (checkboxes, success) ---------- */
+.tick path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 260ms var(--ease-out) 60ms;
+}
+.is-done > .tick path, [aria-checked="true"] > .tick path, :checked + .tick path { stroke-dashoffset: 0; }
+
+/* ---------- 8. Burst particles (interactions.js burst()) ---------- */
+.burst-p {
+  position: fixed;
+  width: 6px; height: 6px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: var(--z-toast, 600);
+  animation: burst-fly var(--p-time, 620ms) var(--ease-out) forwards;
+}
+@keyframes burst-fly {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--px), var(--py)) scale(0.3) rotate(var(--pr)); opacity: 0; }
+}
+
+/* ---------- 9. Thinking indicators ---------- */
+.think { display: inline-grid; flex: none; color: var(--think-color, currentColor); vertical-align: middle; }
+
+/* wave: 3x3 dots, a brightness wave crossing diagonally */
+.think-wave { grid-template-columns: repeat(3, 3px); gap: 2.5px; }
+.think-wave > i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.25; animation: think-wave 1.4s var(--ease-in-out) infinite; animation-delay: calc(var(--k, 0) * 110ms); }
+.think-wave > i:nth-child(2), .think-wave > i:nth-child(4) { --k: 1; }
+.think-wave > i:nth-child(3), .think-wave > i:nth-child(5), .think-wave > i:nth-child(7) { --k: 2; }
+.think-wave > i:nth-child(6), .think-wave > i:nth-child(8) { --k: 3; }
+.think-wave > i:nth-child(9) { --k: 4; }
+@keyframes think-wave { 0%, 60%, 100% { opacity: 0.25; } 25% { opacity: 1; } }
+
+/* orbit: a head with a fading tail around a faint ring */
+.think-orbit { width: 14px; height: 14px; border-radius: 50%; position: relative; }
+.think-orbit::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid currentColor; opacity: 0.18; }
+.think-orbit::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0turn, #0000 0 62%, currentColor 98%, #0000 0);
+  mask: radial-gradient(closest-side, #0000 calc(100% - 2px), #000 calc(100% - 1.5px));
+  animation: think-spin 1.2s linear infinite;
+}
+@keyframes think-spin { to { transform: rotate(1turn); } }
+
+/* spark: four-point stars twinkling in turn */
+.think-spark { grid-auto-flow: column; gap: 2px; align-items: center; }
+.think-spark > i {
+  width: 7px; height: 7px; background: currentColor;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: think-spark 1.5s var(--ease-in-out) infinite;
+}
+.think-spark > i:nth-child(2) { animation-delay: 0.25s; width: 9px; height: 9px; }
+.think-spark > i:nth-child(3) { animation-delay: 0.5s; }
+@keyframes think-spark { 0%, 100% { transform: scale(0.45) rotate(0deg); opacity: 0.35; } 40% { transform: scale(1) rotate(45deg); opacity: 1; } }
+
+/* breathing orb */
+.think-orb { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, color-mix(in oklch, currentColor 40%, white), currentColor 70%); animation: think-breathe 2.8s var(--ease-breathe) infinite; }
+@keyframes think-breathe { 0%, 100% { transform: scale(0.82); opacity: 0.7; } 50% { transform: scale(1); opacity: 1; } }
+
+/* ---------- 10. Shimmer status label (one solid colour, a moving mask: not gradient text) ---------- */
+.shimmer-label {
+  color: var(--shimmer-color, var(--ink-2));
+  mask-image: linear-gradient(100deg, rgb(0 0 0 / 0.55) 0 40%, #000 50%, rgb(0 0 0 / 0.55) 60% 100%);
+  mask-size: 250% 100%;
+  animation: shimmer-pass var(--shimmer-time, 2.8s) linear infinite;
+}
+@keyframes shimmer-pass { from { mask-position: 100% 0; } to { mask-position: -150% 0; } }
+
+/* ---------- 11. Working outline (composer, cards): a highlight travelling the border ---------- */
+.trace-host { position: relative; }
+.trace {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-gentle);
+}
+.trace rect {
+  x: 0.75px; y: 0.75px;
+  width: calc(100% - 1.5px); height: calc(100% - 1.5px);
+  rx: var(--trace-radius, 20px);
+  fill: none;
+  stroke: var(--trace-color, var(--accent));
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 18 82;
+  animation: trace-run var(--trace-time, 2.6s) linear infinite;
+}
+.trace rect.glow { stroke-width: 5; opacity: 0.28; filter: blur(3px); }
+.is-working > .trace { opacity: 1; }
+@keyframes trace-run { to { stroke-dashoffset: -100; } }
+
+/* ---------- 12. Theme reveal support (interactions.js themeReveal) ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.vt-freeze, .vt-freeze *, .vt-freeze *::before, .vt-freeze *::after { transition: none !important; }
+
+/* ---------- Icon morph: two icons in one place, the second shows when the control is on ---------- */
+.ico-swap { display: inline-grid; place-items: center; }
+.ico-swap > * { grid-area: 1 / 1; transition: opacity var(--ix-fast) var(--ease-out), transform var(--ix-time) var(--ix-spring), filter var(--ix-fast) var(--ease-out); }
+.ico-swap > :last-child { opacity: 0; transform: rotate(45deg) scale(var(--swap-scale)); filter: blur(var(--swap-blur)); }
+:is([aria-pressed="true"], [aria-expanded="true"], .is-on) .ico-swap > :first-child { opacity: 0; transform: rotate(-45deg) scale(var(--swap-scale)); filter: blur(var(--swap-blur)); }
+:is([aria-pressed="true"], [aria-expanded="true"], .is-on) .ico-swap > :last-child { opacity: 1; transform: none; filter: none; }
+
+/* ---------- Button that grows: icon first, the label opens on hover or focus ----------
+   <button class="btn-expand"><span aria-hidden="true">icon</span><span><span>Label</span></span></button> */
+.btn-expand { display: inline-grid; grid-template-columns: 44px minmax(0, 0fr); align-items: center; min-height: 44px; transition: grid-template-columns var(--ix-time) var(--ix-spring); }
+.btn-expand > :first-child { display: grid; place-items: center; }
+.btn-expand > :last-child { min-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: opacity var(--ix-fast) var(--ease-out); }
+.btn-expand > :last-child > * { display: block; padding-inline-end: 16px; }
+.btn-expand:is(:focus-visible, .is-open) { grid-template-columns: 44px minmax(0, 1fr); }
+.btn-expand:is(:focus-visible, .is-open) > :last-child { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .btn-expand:hover { grid-template-columns: 44px minmax(0, 1fr); }
+  .btn-expand:hover > :last-child { opacity: 1; }
+}
+@media (hover: none) { /* nothing to hover on touch: the label is simply there */
+  .btn-expand { grid-template-columns: 44px minmax(0, 1fr); }
+  .btn-expand > :last-child { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-expand, .btn-expand > :last-child, .ico-swap > * { transition: none; }
+  .ico-swap > * { transform: none !important; filter: none !important; }
+}
+
+/* ---------- 13. Reduced motion ----------
+   motion.css makes every animation finish in 1ms. Two things here must keep their real clocks:
+   the undo countdown (it is a time limit, not decoration; it ticks in steps instead of sliding) and
+   the thinking indicators (they fade in place, because a frozen indicator reads as a crash). */
+@media (prefers-reduced-motion: reduce) {
+  :root .undo::after { animation: undo-clock var(--undo-time, 5s) steps(5, end) forwards !important; }
+  :root .think > i, :root .think-orbit::after, :root .think-orb {
+    animation: think-calm 2.4s ease-in-out infinite !important;
+    transform: none;
+  }
+  :root .shimmer-label { animation: none; mask-image: none; }
+  :root .trace rect { animation: none; stroke-dasharray: none; }
+  :root .burst-p { display: none; }
+}
+@keyframes think-calm { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }

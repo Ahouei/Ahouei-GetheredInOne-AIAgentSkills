@@ -1,0 +1,7 @@
+{
+  "name": "motion-graphics-master-film",
+  "private": true,
+  "type": "module",
+  "scripts": { "karak": "node render.mjs karak" },
+  "dependencies": { "playwright-core": "^1.49.1" }
+}

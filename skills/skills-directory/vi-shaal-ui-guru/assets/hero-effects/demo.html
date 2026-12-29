@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero effects — UI Guru</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../foundation.css">
+<link rel="stylesheet" href="../motion.css">
+<link rel="stylesheet" href="border-beam.css">
+<style>
+  :root {
+    --font-display-stack: "Geist", ui-sans-serif, sans-serif;
+    --font-text-stack: "Geist", ui-sans-serif, sans-serif;
+    --font-mono-stack: "Geist Mono", ui-monospace, monospace;
+    --track-display: -0.04em;
+  }
+  body { padding-block: 64px 96px; }
+  header.page { margin-bottom: 48px; }
+  header.page h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); }
+  header.page p { margin-top: 12px; }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+  .panel {
+    position: relative; height: 300px; border-radius: var(--r-lg);
+    border: var(--hair) solid var(--line); overflow: clip;
+    display: grid; place-items: center; text-align: center; padding: 24px;
+  }
+  .panel h2 { font-size: 1.25rem; letter-spacing: -0.02em; }
+  .panel p { color: var(--ink-2); font-size: var(--t-small); margin-top: 6px; }
+  .panel code { font: 500 11px var(--font-mono); color: var(--ink-3); display: block; margin-top: 10px; }
+  .dark { --ground: oklch(0.145 0.004 260); --ink: oklch(0.965 0.003 260); --ink-2: oklch(0.72 0.006 260); --ink-3: oklch(0.6 0.006 260); --line: oklch(1 0 0 / 0.1); --accent: oklch(0.75 0.14 210); background: var(--ground); color: var(--ink); }
+  .frame-demo { width: 72%; height: 62%; border-radius: 14px; background: var(--ground-2); border: var(--hair) solid var(--line-strong); box-shadow: var(--shadow-float); display: grid; place-items: center; }
+  .chip { position: absolute; padding: 6px 12px; border-radius: 999px; background: var(--ground); border: var(--hair) solid var(--line-strong); font-size: 13px; box-shadow: var(--shadow-float); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: var(--r-pill); background: var(--ink); color: var(--ground); font-weight: 500; font-size: 15px; }
+  .beam-card { width: 78%; padding: 28px; border-radius: 14px; border: 1px solid var(--line); background: oklch(0.18 0.005 260); }
+  .warm { color: oklch(0.98 0.01 70); }
+  .warm p { color: oklch(0.9 0.02 70); }
+</style>
+</head>
+<body>
+<main class="container">
+  <header class="page">
+    <h1>Hero pointer effects</h1>
+    <p class="lead">Nine quiet responses to the pointer. Move over each panel. One per hero, matched to the style; all of them rest on touch and under reduced motion.</p>
+  </header>
+
+  <div class="grid">
+    <section class="panel" id="fx-spotlight">
+      <div><h2>Spotlight grid</h2><p>Swiss, dark precision, technical</p><code>initSpotlight(el)</code></div>
+    </section>
+    <section class="panel dark" id="fx-dots">
+      <div><h2>Dot field</h2><p>Technical line, dark precision, fintech</p><code>initDotField(el)</code></div>
+    </section>
+    <section class="panel" id="fx-tilt-zone">
+      <div class="frame-demo" id="fx-tilt"><div><h2>Perspective tilt</h2><p>Warm glow, glass, fintech</p><code>initTilt(frame)</code></div></div>
+    </section>
+    <section class="panel" id="fx-parallax">
+      <span class="chip" style="left:12%;top:18%" data-depth="0.8">Depth 0.8</span>
+      <span class="chip" style="right:14%;top:26%" data-depth="-0.5" data-rotate="4">Depth −0.5</span>
+      <span class="chip" style="left:22%;bottom:16%" data-depth="0.35">Depth 0.35</span>
+      <div><h2>Pointer parallax</h2><p>Editorial collage, bold objects, stickers</p><code>initParallax(el)</code></div>
+    </section>
+    <section class="panel" id="fx-magnetic">
+      <div><a class="btn" href="#fx-magnetic" data-magnetic>Get started <span data-magnetic-inner aria-hidden="true">→</span></a><p style="margin-top:14px">Magnetic, motion 4 to 5</p><code>initMagnetic(el)</code></div>
+    </section>
+    <section class="panel" id="fx-trail">
+      <div><h2>Image trail</h2><p>Editorial, portfolios, fashion</p><code>initImageTrail(el, { images })</code></div>
+    </section>
+    <section class="panel dark" id="fx-glow">
+      <div><h2>Pointer glow</h2><p>Grain atmosphere, warm glow, luxury</p><code>initPointerGlow(el)</code></div>
+    </section>
+    <section class="panel warm" id="fx-shader">
+      <div><h2>Shader waves</h2><p>Warm glow, grain, glass showcases</p><code>initShaderWaves(el, { colors })</code></div>
+    </section>
+    <section class="panel dark">
+      <div class="beam-card beam"><h2>Border beam</h2><p>Dark precision, once per page</p><code>class="beam"</code></div>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+  import { initSpotlight } from "./spotlight.js";
+  import { initDotField } from "./dot-field.js";
+  import { initTilt } from "./tilt.js";
+  import { initParallax } from "./parallax.js";
+  import { initMagnetic } from "./magnetic.js";
+  import { initImageTrail } from "./image-trail.js";
+  import { initPointerGlow } from "./pointer-glow.js";
+  import { initShaderWaves } from "./shader-waves.js";
+
+  const $ = (s) => document.querySelector(s);
+  initSpotlight($("#fx-spotlight"), { radius: 220 });
+  initDotField($("#fx-dots"), { gap: 18, radius: 140 });
+  initTilt($("#fx-tilt"), { zone: $("#fx-tilt-zone"), max: 8 });
+  initParallax($("#fx-parallax"), { max: 28 });
+  initMagnetic($("#fx-magnetic"));
+  // Designed placeholder tiles (no external images): tonal SVGs in an editorial palette
+  const tones = [["#d9cbb5", "#b9a184"], ["#c8d0c3", "#97a68f"], ["#e2c9bd", "#c0927f"], ["#cfd3dc", "#8e98ab"], ["#e6dcc6", "#c4ad7f"]];
+  const images = tones.map(([a, b]) =>
+    "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="250"><defs><radialGradient id="g" cx="30%" cy="25%" r="90%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs><rect width="200" height="250" fill="url(#g)"/></svg>`));
+  initImageTrail($("#fx-trail"), { images, width: 120, distance: 70 });
+  initPointerGlow($("#fx-glow"), { size: 420, color: "color-mix(in oklch, var(--accent) 22%, transparent)" });
+  initShaderWaves($("#fx-shader"), { colors: ["oklch(0.2 0.04 40)", "oklch(0.6 0.19 38)", "oklch(0.85 0.11 70)"] });
+</script>
+</body>
+</html>

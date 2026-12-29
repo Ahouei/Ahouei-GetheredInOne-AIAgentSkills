@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-temper="crisp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag and drop and icon buttons · UI Guru</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="foundation.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="interactions.css">
+<link rel="stylesheet" href="drag.css">
+<style>
+  :root {
+    --font-display-stack: "Geist", ui-sans-serif, sans-serif;
+    --font-text-stack: "Geist", ui-sans-serif, sans-serif;
+    --font-mono-stack: "Geist Mono", ui-monospace, monospace;
+    --track-display: -0.04em;
+  }
+  body { padding-block: 64px 120px; }
+  header.page { margin-bottom: 40px; }
+  header.page h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); }
+  header.page p { margin-top: 12px; }
+  .panel { display: grid; gap: 20px; padding: 24px; border-radius: var(--r-lg); border: var(--hair) solid var(--line); margin-top: 24px; }
+  .panel > p { color: var(--ink-2); font-size: var(--t-small); max-width: 72ch; }
+  .bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .bar h2 { font-size: 1.125rem; letter-spacing: -0.015em; margin-inline-end: auto; }
+
+  /* ---------- icon buttons (references/components.md section 2) ---------- */
+  .icon-btn, .btn {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 36px; min-width: 36px; padding: 0 12px;
+    border-radius: var(--r-md); color: var(--ink-2); font-size: 14px; font-weight: 500;
+    touch-action: manipulation;
+    transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out), scale 120ms var(--ease-out);
+  }
+  .icon-btn { padding: 0; width: 36px; }
+  .icon-btn i, .btn i { font-size: 18px; }
+  .icon-btn:active, .btn:active { scale: 0.96; }
+  .btn.outline { border: var(--hair) solid var(--line-strong); color: var(--ink); }
+  .btn[aria-busy="true"] i { animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { rotate: 360deg; } }
+  @media (hover: hover) and (pointer: fine) {
+    .icon-btn:hover, .btn:hover { background-color: var(--ground-3); color: var(--ink); }
+  }
+  /* touch: every icon button reaches 44px, even when it is drawn smaller */
+  @media (pointer: coarse) { .icon-btn::before { content: ""; position: absolute; inset: -4px; } .card .more::before { inset: -7px; } }
+
+  /* tooltip: hover and keyboard focus, after a short delay; never the only place the meaning lives */
+  [data-tip]::after {
+    content: attr(data-tip);
+    position: absolute; left: 50%; top: calc(100% + 6px); z-index: var(--z-tooltip);
+    padding: 4px 8px; border-radius: 6px; white-space: nowrap;
+    background: var(--ink); color: var(--ground); font: 500 12px/1.4 var(--font-text);
+    opacity: 0; translate: -50% -2px; pointer-events: none;
+    transition: opacity 130ms var(--ease-out), translate 130ms var(--ease-out);
+  }
+  [data-tip][aria-expanded="true"]::after { display: none; }
+  [data-tip]:focus-visible::after { opacity: 1; translate: -50% 0; transition-delay: 450ms; }
+  @media (hover: hover) and (pointer: fine) {
+    [data-tip]:hover::after { opacity: 1; translate: -50% 0; transition-delay: 450ms; }
+  }
+
+  /* one hairline group for related icon buttons */
+  .group { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: var(--r-md); border: var(--hair) solid var(--line); }
+  .group .icon-btn, .group .btn { height: 32px; border-radius: calc(var(--r-md) - 2px); }
+  .group .icon-btn { width: 32px; min-width: 32px; }
+  .group .month-label { min-width: 9.5em; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; padding: 0 6px; }
+
+  /* view switch: icon + label, icon only on narrow screens */
+  .views [aria-checked="true"] { background: var(--ground-3); color: var(--ink); }
+  @media (max-width: 767px) {
+    .views .lbl, #sync .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .views .btn, #sync { width: 36px; padding: 0; }
+    .views .btn { width: 32px; }
+  }
+
+  /* ---------- board ---------- */
+  .board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  .col { display: grid; grid-template-rows: auto 1fr; align-content: start; gap: 10px; padding: 12px; border-radius: var(--r-lg); background: var(--ground-2); border: var(--hair) solid var(--line); min-height: 220px; }
+  .col-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px; }
+  .col-head h3 { font-size: 13px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+  .count { font: 500 12px var(--font-mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .cards { display: grid; align-content: start; gap: 8px; min-height: 96px; list-style: none; padding: 0; margin: 0; }
+  .card {
+    position: relative; display: grid; gap: 10px;
+    padding: 12px 40px 12px 12px; border-radius: var(--r-md);
+    background: var(--ground); border: var(--hair) solid var(--line);
+  }
+  .card:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .card-title { font-size: 14px; font-weight: 500; line-height: 1.35; }
+  .card-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .tag, .when { height: 22px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: var(--r-pill); font: 500 11.5px var(--font-mono); border: var(--hair) solid var(--line); color: var(--ink-2); }
+  .when { color: var(--ink); }
+  .card .more { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; min-width: 30px; }
+  .drop-hint { place-self: center; font-size: 13px; color: var(--ink-3); padding: 24px 0; }
+  .cards:has([data-drag-item]) .drop-hint { display: none; }
+
+  /* ---------- move-to menu (the single-pointer path, WCAG 2.5.7) ---------- */
+  .menu {
+    position: fixed; z-index: var(--z-popover); min-width: 200px; padding: 4px;
+    border-radius: var(--r-md); background: var(--ground-2); border: var(--hair) solid var(--line);
+    box-shadow: var(--shadow-float);
+    transform-origin: top right; animation: menu-in 160ms var(--ease-out) both;
+  }
+  .menu[hidden] { display: none; }
+  .menu p { padding: 6px 10px 4px; font-size: 12px; color: var(--ink-3); }
+  .menu button { display: flex; width: 100%; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: calc(var(--r-md) - 4px); font-size: 14px; color: var(--ink); text-align: left; }
+  .menu button:focus-visible { background: var(--ground-3); outline: none; }
+  @media (hover: hover) and (pointer: fine) { .menu button:hover { background: var(--ground-3); } }
+  .menu button[aria-disabled="true"] { color: var(--ink-3); }
+  @keyframes menu-in { from { opacity: 0; scale: 0.97; translate: 0 -4px; } }
+
+  /* ---------- calendar ---------- */
+  .weekdays, .month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .weekdays { border: var(--hair) solid var(--line); border-bottom: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+  .weekdays span { padding: 10px; font: 500 11.5px var(--font-mono); color: var(--ink-3); text-align: center; }
+  .month { border: var(--hair) solid var(--line); border-radius: 0 0 var(--r-lg) var(--r-lg); overflow: clip; }
+  .day { min-height: 104px; padding: 8px; display: grid; grid-template-rows: auto 1fr; gap: 6px; border-top: var(--hair) solid var(--line); border-left: var(--hair) solid var(--line); }
+  .day:nth-child(7n + 1) { border-left: 0; }
+  .num { font: 500 12px var(--font-mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .day.is-out .num { color: var(--ink-3); opacity: 0.6; }
+  .day.is-today .num { color: var(--accent-text); }
+  .day .full { display: none; }
+  .chips { display: grid; align-content: start; gap: 4px; list-style: none; margin: 0; padding: 0; min-width: 0; }
+  .chip {
+    min-width: 0; padding: 3px 8px; border-radius: var(--r-sm);
+    font-size: 12.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: var(--ground-2); border: var(--hair) solid var(--line); border-left: 2px solid var(--accent);
+  }
+  .chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  @media (max-width: 640px) {
+    /* a month grid is too small to drag at phone width: show the days that have posts as a list */
+    .weekdays { display: none; }
+    .month { grid-template-columns: minmax(0, 1fr); border-radius: var(--r-lg); }
+    .day { min-height: 0; grid-template-columns: 5.5em minmax(0, 1fr); grid-template-rows: none; border-left: 0; }
+    .day:first-child { border-top: 0; }
+    .day .full { display: inline; }
+    .day .short { display: none; }
+    .day.is-out { display: none; }
+  }
+
+  /* ---------- sortable list with handles ---------- */
+  .steps { list-style: none; margin: 0; padding: 0; border: var(--hair) solid var(--line); border-radius: var(--r-lg); max-width: 560px; }
+  .step { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: var(--ground); border: var(--hair) solid transparent; border-bottom-color: var(--line); }
+  .step:last-child { border-bottom-color: transparent; }
+  .step:first-child { border-radius: var(--r-lg) var(--r-lg) 0 0; }
+  .step:last-child { border-radius: 0 0 var(--r-lg) var(--r-lg); }
+  .step .n { font: 500 12px var(--font-mono); color: var(--ink-3); width: 1.5em; font-variant-numeric: tabular-nums; }
+  .step span:last-child { font-size: 14px; }
+  .drag-handle:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+  .toasts { position: fixed; right: 24px; bottom: 24px; z-index: var(--z-toast); display: grid; gap: 8px; }
+  @media (max-width: 640px) { .toasts { left: 16px; right: 16px; bottom: 16px; } }
+  kbd { font: 500 11px var(--font-mono); padding: 1px 5px; border: var(--hair) solid var(--line-strong); border-radius: 4px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<main class="container">
+  <header class="page">
+    <h1>Drag and drop, icon buttons</h1>
+    <p class="lead">Items laid out by a status, a date or an order are moved by dragging them, with a keyboard path and a menu path. Controls with a conventional icon are icon buttons with a name and a tooltip. Sample posts are illustrative.</p>
+  </header>
+
+  <!-- 1. A board: drag between columns, or use the card's menu -->
+  <section class="panel" aria-labelledby="board-title">
+    <div class="bar">
+      <h2 id="board-title">Content plan</h2>
+      <div class="group views" role="radiogroup" aria-label="View">
+        <button class="btn" type="button" role="radio" aria-checked="true" aria-label="Board" data-tip="Board"><i class="ph ph-kanban" aria-hidden="true"></i><span class="lbl">Board</span></button>
+        <button class="btn" type="button" role="radio" aria-checked="false" aria-label="List" data-tip="List"><i class="ph ph-list-bullets" aria-hidden="true"></i><span class="lbl">List</span></button>
+        <button class="btn" type="button" role="radio" aria-checked="false" aria-label="Calendar" data-tip="Calendar"><i class="ph ph-calendar-blank" aria-hidden="true"></i><span class="lbl">Calendar</span></button>
+      </div>
+      <button class="btn outline" id="sync" type="button" data-tip="Sync now"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i><span class="lbl">Sync now</span></button>
+    </div>
+    <p>Drag a card to another column. Keyboard: focus a card, <kbd>Space</kbd> to pick it up, arrow keys to move, <kbd>Space</kbd> to drop, <kbd>Esc</kbd> to cancel. Or open a card's menu and choose "Move to".</p>
+    <div class="board" id="board">
+      <section class="col" data-drop-zone data-status="idea" aria-label="Idea">
+        <header class="col-head"><h3>Idea</h3><span class="count"></span></header>
+        <ul class="cards" data-drop-list>
+          <li class="card" data-drag-item><p class="card-title">Holiday opening hours</p><div class="card-meta"><span class="tag">Notice</span></div></li>
+          <li class="card" data-drag-item><p class="card-title">Sourdough starter guide, part one</p><div class="card-meta"><span class="tag">How-to</span></div></li>
+          <li class="drop-hint">Drop here</li>
+        </ul>
+      </section>
+      <section class="col" data-drop-zone data-status="draft" aria-label="Draft">
+        <header class="col-head"><h3>Draft</h3><span class="count"></span></header>
+        <ul class="cards" data-drop-list>
+          <li class="card" data-drag-item><p class="card-title">A 5am bake, start to finish</p><div class="card-meta"><span class="tag">Behind the counter</span><span class="when">12 Dec</span></div></li>
+          <li class="card" data-drag-item><p class="card-title">The new oat latte, side by side</p><div class="card-meta"><span class="tag">Menu</span><span class="when">9 Dec</span></div></li>
+          <li class="drop-hint">Drop here</li>
+        </ul>
+      </section>
+      <section class="col" data-drop-zone data-status="review" aria-label="Review">
+        <header class="col-head"><h3>Review</h3><span class="count"></span></header>
+        <ul class="cards" data-drop-list>
+          <li class="card" data-drag-item><p class="card-title">Spring menu teaser</p><div class="card-meta"><span class="tag">Menu</span><span class="when">5 Dec</span></div></li>
+          <li class="drop-hint">Drop here</li>
+        </ul>
+      </section>
+      <section class="col" data-drop-zone data-status="scheduled" aria-label="Scheduled">
+        <header class="col-head"><h3>Scheduled</h3><span class="count"></span></header>
+        <ul class="cards" data-drop-list>
+          <li class="drop-hint">Drop here</li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <!-- 2. A month calendar: drag a post to another day -->
+  <section class="panel" aria-labelledby="cal-title">
+    <div class="bar">
+      <h2 id="cal-title">Publishing calendar</h2>
+      <div class="group" role="group" aria-label="Month">
+        <button class="icon-btn" type="button" id="prev" aria-label="Previous month" data-tip="Previous month"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
+        <span class="month-label" id="month-label" aria-live="polite"></span>
+        <button class="icon-btn" type="button" id="next" aria-label="Next month" data-tip="Next month"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
+        <button class="btn" type="button" id="today">Today</button>
+      </div>
+    </div>
+    <p>Drag a post to another day. Keyboard: arrow keys move a picked-up post a day left or right, a week up or down. In a product each post also needs a "Move to" date picker in its menu (the board above shows that path).</p>
+    <div>
+      <div class="weekdays" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div class="month" id="month"></div>
+    </div>
+  </section>
+
+  <!-- 3. An ordered list that drags by its handle -->
+  <section class="panel" aria-labelledby="steps-title">
+    <div class="bar"><h2 id="steps-title">Opening checklist</h2></div>
+    <p>The order is the priority, so the list is draggable. Each row has its own handle, so the rest of the row stays clickable and touch scrolling stays free. In a product each row's menu also offers Move up, Move down and Move to top.</p>
+    <ol class="steps" id="steps" data-drop-zone aria-label="Opening checklist">
+      <li class="step" data-drag-item><button class="drag-handle" type="button" aria-label="Reorder: Proof the dough"><i class="ph ph-dots-six-vertical" aria-hidden="true"></i></button><span class="n"></span><span>Proof the dough</span></li>
+      <li class="step" data-drag-item><button class="drag-handle" type="button" aria-label="Reorder: Fire the oven"><i class="ph ph-dots-six-vertical" aria-hidden="true"></i></button><span class="n"></span><span>Fire the oven</span></li>
+      <li class="step" data-drag-item><button class="drag-handle" type="button" aria-label="Reorder: Fill the pastry case"><i class="ph ph-dots-six-vertical" aria-hidden="true"></i></button><span class="n"></span><span>Fill the pastry case</span></li>
+      <li class="step" data-drag-item><button class="drag-handle" type="button" aria-label="Reorder: Chalk the specials board"><i class="ph ph-dots-six-vertical" aria-hidden="true"></i></button><span class="n"></span><span>Chalk the specials board</span></li>
+      <li class="step" data-drag-item><button class="drag-handle" type="button" aria-label="Reorder: Raise the shutters"><i class="ph ph-dots-six-vertical" aria-hidden="true"></i></button><span class="n"></span><span>Raise the shutters</span></li>
+    </ol>
+  </section>
+</main>
+
+<div class="menu" id="menu" role="menu" hidden></div>
+<div class="toasts" id="toasts"></div>
+
+<script type="module">
+  import { dragDrop } from "./drag.js";
+  import { undoToast, announce } from "./interactions.js";
+
+  const toasts = document.getElementById("toasts");
+  const ITEM = "[data-drag-item]";
+  const itemsOf = (zone) => [...zone.querySelector("[data-drop-list]").children].filter((c) => c.matches(ITEM));
+
+  // put an item back at an index (used by undo and the menu)
+  function putAt(item, zone, index) {
+    const others = itemsOf(zone).filter((c) => c !== item);
+    const list = zone.querySelector("[data-drop-list]");
+    const ref = others[index] || (others.length ? others[others.length - 1].nextElementSibling : list.firstChild);
+    list.insertBefore(item, ref === item ? item.nextElementSibling : ref);
+  }
+
+  // ---------- board ----------
+  const board = document.getElementById("board");
+  const columns = [...board.querySelectorAll("[data-drop-zone]")];
+  const counts = () => columns.forEach((c) => {
+    const el = c.querySelector(".count"), n = String(itemsOf(c).length);
+    if (el.textContent !== n) el.textContent = n;            // no write, no mutation: the observer below stays quiet
+  });
+  const title = (card) => card.querySelector(".card-title").textContent;
+
+  // each card gets its menu button: the single-pointer path for every drag
+  board.querySelectorAll(".card").forEach((card) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "icon-btn more";
+    b.setAttribute("aria-label", `More for ${title(card)}`);
+    b.setAttribute("aria-haspopup", "menu");
+    b.dataset.tip = "More";
+    b.innerHTML = '<i class="ph ph-dots-three" aria-hidden="true"></i>';
+    card.append(b);
+  });
+  counts();
+  // counts follow the drag live: the slot is the card, so each column shows what it will hold
+  new MutationObserver(counts).observe(board, { childList: true, subtree: true });
+
+  const moved = (card, from, fromIndex, to) => {
+    counts();
+    undoToast(toasts, `Moved to ${to.getAttribute("aria-label")}`, {
+      onUndo: () => { putAt(card, from, fromIndex); counts(); announce(`${title(card)} is back in ${from.getAttribute("aria-label")}.`); },
+    });
+  };
+
+  dragDrop(board, {
+    label: title,
+    onDrop: ({ item, from, to, fromIndex }) => {
+      if (from === to) { counts(); return; }       // a reorder inside one column needs no toast
+      moved(item, from, fromIndex, to);
+    },
+  });
+
+  // the "More" menu with Move to
+  const menu = document.getElementById("menu");
+  let menuFor = null;
+  const closeMenu = (focusBack = true) => {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    menuFor?.querySelector(".more")?.setAttribute("aria-expanded", "false");
+    if (focusBack) menuFor?.querySelector(".more")?.focus();
+    menuFor = null;
+  };
+  board.addEventListener("click", (e) => {
+    const btn = e.target.closest(".more");
+    if (!btn) return;
+    const card = btn.closest(".card");
+    if (menuFor === card) { closeMenu(); return; }
+    closeMenu(false);
+    menuFor = card;
+    btn.setAttribute("aria-expanded", "true");
+    const here = card.closest("[data-drop-zone]");
+    menu.innerHTML = "<p>Move to</p>" + columns.map((c) =>
+      `<button type="button" role="menuitem" data-to="${c.dataset.status}" ${c === here ? 'aria-disabled="true"' : ""}>${c.getAttribute("aria-label")}</button>`).join("");
+    const r = btn.getBoundingClientRect();
+    menu.hidden = false;
+    menu.style.top = `${Math.round(r.bottom + 4)}px`;
+    menu.style.left = `${Math.round(Math.min(innerWidth - menu.offsetWidth - 8, r.right - menu.offsetWidth))}px`;
+    menu.querySelector("button:not([aria-disabled])").focus();
+  });
+  menu.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-to]");
+    if (!b || b.getAttribute("aria-disabled") === "true") return;
+    const card = menuFor, from = card.closest("[data-drop-zone]"), fromIndex = itemsOf(from).indexOf(card);
+    const to = columns.find((c) => c.dataset.status === b.dataset.to);
+    putAt(card, to, Infinity);
+    closeMenu(false);
+    card.focus();
+    announce(`Moved to ${to.getAttribute("aria-label")}.`);
+    moved(card, from, fromIndex, to);
+  });
+  menu.addEventListener("keydown", (e) => {
+    const items = [...menu.querySelectorAll("button")];
+    const i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus(); }
+    if (e.key === "Escape") { e.preventDefault(); closeMenu(); }
+    if (e.key === "Tab") closeMenu(false);
+  });
+  addEventListener("pointerdown", (e) => { if (!menu.hidden && !menu.contains(e.target) && !e.target.closest(".more")) closeMenu(false); });
+
+  // view switch (a demo: only the board view exists here)
+  const views = document.querySelector(".views");
+  views.addEventListener("click", (e) => {
+    const b = e.target.closest("[role=radio]");
+    if (!b) return;
+    views.querySelectorAll("[role=radio]").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+  });
+
+  // Sync now: icon + label, spins while busy
+  const sync = document.getElementById("sync");
+  sync.addEventListener("click", () => {
+    if (sync.getAttribute("aria-busy") === "true") return;
+    sync.setAttribute("aria-busy", "true");
+    announce("Syncing");
+    setTimeout(() => { sync.removeAttribute("aria-busy"); announce("Synced just now"); }, 1400);
+  });
+
+  // ---------- calendar ----------
+  const posts = [
+    { id: 1, date: "2026-12-01", title: "Spring menu teaser" },
+    { id: 2, date: "2026-12-02", title: "Customer of the week" },
+    { id: 3, date: "2026-12-03", title: "Pastry box, opened" },
+    { id: 4, date: "2026-12-05", title: "A 5am bake, start to finish" },
+    { id: 5, date: "2026-12-05", title: "Weekend specials" },
+    { id: 6, date: "2026-12-09", title: "The new oat latte" },
+    { id: 7, date: "2026-12-12", title: "Holiday opening hours" },
+  ];
+  const monthEl = document.getElementById("month");
+  const label = document.getElementById("month-label");
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const long = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "long" });
+  const shortDay = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric" });
+  let view = new Date(2026, 11, 1);
+
+  function render() {
+    label.textContent = view.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    const first = new Date(view.getFullYear(), view.getMonth(), 1);
+    const start = new Date(first);
+    start.setDate(1 - ((first.getDay() + 6) % 7));        // back to Monday
+    const todayIso = iso(new Date());
+    const cells = [];
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(start); d.setDate(start.getDate() + i);
+      if (i === 35 && d.getMonth() !== view.getMonth()) break;   // five weeks are enough
+      const key = iso(d);
+      const chips = posts.filter((p) => p.date === key)
+        .map((p) => `<li class="chip" data-drag-item data-id="${p.id}" title="${p.title}">${p.title}</li>`).join("");
+      cells.push(`<div class="day${d.getMonth() !== view.getMonth() ? " is-out" : ""}${key === todayIso ? " is-today" : ""}" data-drop-zone data-drop-sort="false" data-date="${key}" aria-label="${long.format(d)}">
+        <span class="num"><span class="short">${d.getDate()}</span><span class="full">${shortDay.format(d)}</span></span>
+        <ul class="chips" data-drop-list>${chips}</ul></div>`);
+    }
+    monthEl.innerHTML = cells.join("");
+  }
+  render();
+
+  dragDrop(monthEl, {
+    grid: 7,
+    zoneLabel: (z) => z.getAttribute("aria-label"),
+    onDrop: ({ item, from, to, fromIndex }) => {
+      const post = posts.find((p) => p.id === Number(item.dataset.id));
+      const was = post.date;
+      post.date = to.dataset.date;
+      undoToast(toasts, `Moved to ${to.getAttribute("aria-label")}`, {
+        onUndo: () => {
+          post.date = was;
+          const back = monthEl.querySelector(`[data-date="${was}"]`);
+          if (back) putAt(item, back, fromIndex); else render();
+          announce(`${post.title} is back on ${from.getAttribute("aria-label")}.`);
+        },
+      });
+    },
+  });
+
+  const shift = (n) => { view = new Date(view.getFullYear(), view.getMonth() + n, 1); render(); };
+  document.getElementById("prev").addEventListener("click", () => shift(-1));
+  document.getElementById("next").addEventListener("click", () => shift(1));
+  document.getElementById("today").addEventListener("click", () => { const t = new Date(); view = new Date(t.getFullYear(), t.getMonth(), 1); render(); });
+
+  // ---------- ordered list ----------
+  const steps = document.getElementById("steps");
+  const number = () => steps.querySelectorAll(".step .n").forEach((n, i) => { n.textContent = i + 1; });
+  number();
+  dragDrop(steps, {
+    label: (li) => li.lastElementChild.textContent,
+    zoneLabel: () => "Opening checklist",
+    onDrop: number,
+  });
+</script>
+</body>
+</html>

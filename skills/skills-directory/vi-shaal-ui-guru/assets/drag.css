@@ -1,0 +1,91 @@
+/* ==========================================================================
+   UI Guru drag.css
+   States for drag.js: grab affordance, the lifted copy, the slot it will land in, the target
+   tint, the keyboard pick-up and a hint that shows only while dragging. Needs foundation.css and
+   motion.css tokens; reads the temperament from <html data-temper="..."> (interactions.css).
+   Rules: references/interaction-patterns.md section 12
+   ========================================================================== */
+
+:root { --drag-lift: 1.03; --drag-tilt: 1deg; --drag-shadow: var(--shadow-pop); }
+:root[data-temper="crisp"]   { --drag-lift: 1.02; --drag-tilt: 0deg; }
+:root[data-temper="quiet"]   { --drag-lift: 1;    --drag-tilt: 0deg; --drag-shadow: var(--shadow-float); }
+:root[data-temper="playful"] { --drag-lift: 1.04; --drag-tilt: 2.5deg; }
+
+/* ---------- 1. Grab affordance ---------- */
+[data-drag-item] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;          /* no iOS callout on the long press */
+}
+@media (pointer: fine) {
+  [data-drag-item]:not(:has(.drag-handle)) { cursor: grab; }
+}
+html.is-dragging, html.is-dragging * { cursor: grabbing; }
+html.is-dragging [data-drag-over="no"], html.is-dragging [data-drag-over="no"] * { cursor: no-drop; }
+
+/* The handle: six dots, shown on hover and focus with a fine pointer, always on touch.
+   touch-action: none lives on the handle only, so the rest of the page still scrolls. */
+.drag-handle {
+  position: relative;
+  display: inline-grid; place-items: center; flex: none;
+  width: 24px; height: 32px; margin-inline-start: -6px;
+  border-radius: var(--r-sm);
+  color: var(--ink-3);
+  cursor: grab;
+  touch-action: none;
+  transition: opacity 120ms var(--ease-out), background-color 120ms var(--ease-out), color 120ms var(--ease-out);
+}
+.drag-handle::after { content: ""; position: absolute; inset: -6px -10px; }   /* 44 x 44 touch target */
+@media (hover: hover) and (pointer: fine) {
+  [data-drag-item] .drag-handle { opacity: 0; }
+  [data-drag-item]:hover .drag-handle, [data-drag-item]:focus-within .drag-handle, .drag-handle:focus-visible { opacity: 1; }
+  .drag-handle:hover { background-color: var(--ground-3); color: var(--ink); }
+}
+
+/* ---------- 2. The lifted copy (it floats, so it may cast a shadow) ---------- */
+.drag-ghost {
+  position: fixed;
+  margin: 0;
+  z-index: var(--z-popover);
+  pointer-events: none;
+  will-change: translate;
+  box-shadow: var(--drag-shadow);
+  transition: scale 160ms var(--ease-out), rotate 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+.drag-ghost.is-lifted { scale: var(--drag-lift); rotate: var(--drag-tilt); }
+.drag-ghost:not(.is-lifted) { box-shadow: none; }
+
+/* ---------- 3. The slot: where it will land, at its exact size ----------
+   !important on purpose: the slot must win over any card recipe for the length of the drag. */
+.is-drag-slot {
+  background: var(--ground-2) !important;
+  border-style: dashed !important;
+  border-color: var(--line-strong) !important;
+  box-shadow: none !important;
+}
+.is-drag-slot > * { visibility: hidden; }
+
+/* ---------- 4. Targets ---------- */
+:where([data-drop-zone]) { transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out); }   /* :where keeps the page's own zone transitions in charge */
+[data-drop-zone][data-drag-over="yes"] {
+  background-color: color-mix(in oklch, var(--accent) 6%, transparent);
+  border-color: color-mix(in oklch, var(--accent) 45%, var(--line));
+}
+
+/* "Drop here" and similar: only while something is being dragged */
+.drop-hint { display: none; }
+[data-dragging] .drop-hint { display: block; }
+
+/* ---------- 5. Keyboard pick-up (the item lifts in place) ---------- */
+[data-drag-item].is-picked {
+  position: relative;
+  z-index: var(--z-raised);
+  scale: var(--drag-lift);
+  box-shadow: var(--drag-shadow);
+  transition: scale 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drag-ghost, .drag-ghost.is-lifted, [data-drag-item].is-picked { scale: 1; rotate: 0deg; transition: none; }
+  :where([data-drop-zone]) { transition: none; }
+}

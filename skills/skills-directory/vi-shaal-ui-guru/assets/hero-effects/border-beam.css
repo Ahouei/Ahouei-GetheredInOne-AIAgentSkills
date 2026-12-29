@@ -1,0 +1,59 @@
+/*
+  UI Guru hero effect: Border beam (CSS only)
+  One short highlight travels along the hairline border of a single element (a card, the hero
+  input, the product frame). It is light moving on a hairline, never a glowing ring.
+  Dark Precision, once per page.
+
+  <div class="card beam">...</div>
+  The element needs an opaque background (the beam hides behind a copy of it).
+  Tokens: --beam-color (default: accent), --beam-duration (default 7s), --beam-width (1px)
+
+  How it works: ::before is a turning conic gradient behind the content; ::after repeats the
+  element's own background, inset by the beam width, so only a hairline of the gradient shows.
+*/
+@property --beam-turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.beam {
+  position: relative;
+  isolation: isolate;
+}
+.beam::before,
+.beam::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.beam::before {
+  inset: 0;
+  background: conic-gradient(
+    from var(--beam-turn),
+    #0000 0 80%,
+    color-mix(in oklch, var(--beam-color, var(--accent)) 55%, #0000) 91%,
+    var(--beam-color, var(--accent)) 97%,
+    #0000
+  );
+  animation: beam-orbit var(--beam-duration, 7s) linear infinite;
+}
+.beam::after {
+  inset: var(--beam-width, 1px);
+  background: inherit;
+}
+@keyframes beam-orbit {
+  to { --beam-turn: 1turn; }
+}
+
+/* Off screen elements can add .beam-paused from an IntersectionObserver */
+.beam-paused::before { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .beam::before { animation: none; visibility: hidden; }
+}
+@media (forced-colors: active) {
+  .beam::before, .beam::after { display: none; }
+}

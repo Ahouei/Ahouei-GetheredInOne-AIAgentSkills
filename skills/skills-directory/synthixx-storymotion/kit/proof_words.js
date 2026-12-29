@@ -1,0 +1,3 @@
+var W = [["why", 0.15, 0.485], ["do", 0.525, 0.815], ["some", 0.855, 1.235], ["moments", 1.275, 1.79], ["stay", 1.83, 2.21], ["forever", 2.25, 2.765], ["because", 3.105, 3.62], ["our", 3.66, 3.995], ["brain", 4.035, 4.46], ["feels", 4.5, 4.925], ["something", 4.965, 5.57], ["that", 5.91, 6.29], ["is", 6.33, 6.62], ["what", 6.66, 7.04], ["great", 7.08, 7.505], ["editing", 7.545, 8.06], ["does", 8.1, 8.48], ["it", 8.82, 9.11], ["turns", 9.15, 9.575], ["ordinary", 9.615, 10.175], ["days", 10.215, 10.595], ["into", 10.635, 11.015], ["memories", 11.055, 11.615]];
+var S = [4, 93, 177, 265], NSC = 4, TOTAL = 371;
+var LINES = ["Why do some moments stay forever?", "Because our brain feels something.", "That is what great editing does.", "It turns ordinary days into memories."];
